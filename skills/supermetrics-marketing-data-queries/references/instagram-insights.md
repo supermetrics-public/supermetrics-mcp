@@ -4,7 +4,6 @@
 
 **Organic social only** — no media spend. Paid Instagram placements are in Meta Ads (`FA`, break out
 `publisher_platform`); public data on profiles you don't own is Instagram Public Data (`IGPD2`).
-A dedicated `instagram_insights` tool takes the same parameters as `data_query`; either works.
 
 ## Rules
 
@@ -27,7 +26,7 @@ A dedicated `instagram_insights` tool takes the same parameters as `data_query`;
    engagement rate, content pillars, cadence targets. **Advisory**: if it errors, continue and tell the user saved conventions
    couldn't be loaded — never block an analysis on a context lookup.
 4. `field_discovery(ds_id="IGI", filter="…")` — filter; under 100 fields.
-5. `data_query(ds_id="IGI", …)` or `instagram_insights(ds_id="IGI", …)`.
+5. `data_query(ds_id="IGI", …)`.
 6. `get_async_query_results(schedule_id=…)` — poll until `completed`. On `failed`, read `error`
    and call `supermetrics_guide(mode="query_errors")`.
 

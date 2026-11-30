@@ -174,7 +174,6 @@ For server-to-server use, an API key can be sent as a bearer token instead. Crea
 | `manage_business_context` | Stores and retrieves team guidelines and reporting preferences, scoped team-wide, per data source, or per account. |
 | `campaign_and_resource_get` *(Beta)* | Lists campaigns and explores related resources — keywords, audiences, assets, recommendations and change history. |
 | `manage_campaign` *(Beta)* | Creates or updates campaigns, ad groups and ads across Google, Meta, Microsoft, TikTok, LinkedIn, ChatGPT Ads and Snapchat. |
-| `instagram_insights` | Instagram and Facebook organic social analytics, same parameters and result shape as `data_query`. |
 | `manage_dashboards` *(Beta)* | Uploads, lists, reads and edits live, shareable dashboards in Supermetrics Studio. |
 | `creative_picker` *(Beta)* | Browses, uploads, AI-generates or imports ad creatives for use in campaigns. |
 | `manage_user_and_team` | Returns profile, license and team info; invites members; issues data source login links; logs out to switch teams. |
