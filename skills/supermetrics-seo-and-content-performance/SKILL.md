@@ -152,7 +152,7 @@ Use `assets/newsletter_review.md`. The audience is the user themselves or their 
 ### Video content performance
 **When to use:** the user produces video content and wants to understand cross-platform performance — what's working on YouTube vs TikTok vs Instagram Reels vs LinkedIn — and where to invest more production effort.
 
-**Platforms typically involved:** YouTube (`YT2`) + organic social platforms (TikTok Organic `TIKBA`, Instagram Insights `IGI` via the `instagram_insights` tool, LinkedIn Pages, Pinterest Organic, X Organic, Threads Insights). For paid video: ad platforms.
+**Platforms typically involved:** YouTube (`YT2`) + organic social platforms (TikTok Organic `TIKBA`, Instagram Insights `IGI`, LinkedIn Pages, Pinterest Organic, X Organic, Threads Insights). For paid video: ad platforms.
 
 ### Step 1 — Pull cross-platform video data
 > Pull video performance from [connected platforms] for the last 60-90 days: views, watch time, completion rate, engagement (likes/comments/shares), and follower/subscriber growth.

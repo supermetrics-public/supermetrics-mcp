@@ -18,7 +18,7 @@ Never answer a performance question from memory. Query the data.
 ## Tools
 
 - Data: `data_source_discovery`, `accounts_discovery`, `field_discovery`, `data_query`,
-  `get_async_query_results`, `get_today`, `instagram_insights`.
+  `get_async_query_results`, `get_today`.
 - Campaigns: `campaign_and_resource_get`, `manage_campaign`, `creative_picker`.
 - Audits and monitors: `manage_audits_and_monitors`, `read_audits_and_monitors`.
 - Organic social: `manage_social_media`.
