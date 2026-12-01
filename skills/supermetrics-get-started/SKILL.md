@@ -42,7 +42,7 @@ Run one small report straight away: last 7 days vs the previous 7 for spend, cli
 
 ### Manage campaigns
 1. List campaigns with `campaign_and_resource_get` for the chosen account, with last-7-day spend from `data_query`.
-2. Check `campaign_and_resource_get` with `resource_type: write_readiness`. If write access is off, say a team admin turns it on in Supermetrics; never try to change it yourself. Reading still works meanwhile.
+2. Check `campaign_and_resource_get` with `resource_type: write_readiness`. If write access is off and the blocker has `approval_available: true`, carry on: `manage_campaign` sends the change for approval, and the approval can turn write access on. Otherwise give the user the blocker's link: only the person who connected the account can turn write access on. Never change it yourself. Reading still works meanwhile.
 3. Offer one concrete, low-risk change based on the data (pause a zero-conversion campaign, shift budget to the best CPA). Confirm with the user before any write, and check `write_status` afterwards. For a new ad or a creative refresh, `creative_picker` lets the user upload an image or video, or generate one with AI, and see it before it's used.
 
 ### Publish social posts

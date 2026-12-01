@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `supermetrics-get-started` and `supermetrics-campaign-management` skills: with write access off,
+  a campaign change that can be sent for approval (`approval_available: true` in `write_readiness`)
+  goes ahead to the approval link instead of sending the user to the write settings first.
 - `supermetrics-audits-and-monitors` skill: monitors also cover LinkedIn Ads (metrics, landing
   page and naming convention checks).
 - The `instagram_insights` tool is no longer listed by the server: it duplicated `data_query`. The

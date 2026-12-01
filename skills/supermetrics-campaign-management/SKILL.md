@@ -23,8 +23,10 @@ Before the first write on a platform, call `supermetrics_guide` with that platfo
 1. Campaign writes must be enabled per advertising account at
    [hub.supermetrics.com/write-settings](https://hub.supermetrics.com/write-settings), where the
    account owner also sets an approval level: no human approval, going live, budget + going live,
-   or all live changes. If a write is refused with `WRITE_ACCESS_NOT_ENABLED`, give the user the
-   link in the error and call `supermetrics_guide` with `mode: write_access` for the steps.
+   or all live changes. While it is off, a change from the person who connected the account is
+   sent for approval instead of refused (`write_readiness` shows `approval_available: true`), and
+   the approval can turn write access on. If a write is refused with `WRITE_ACCESS_NOT_ENABLED`, give
+   the user the link in the error and call `supermetrics_guide` with `mode: write_access` for the steps.
 2. Read before you write. `campaign_and_resource_get` shows current state — campaigns,
    budgets, audiences. For ad groups, ads and keywords pass `params.campaign_id` with
    `params.campaign_detail_level` (`ad_group` or `full`). Never update a campaign you have not read.
