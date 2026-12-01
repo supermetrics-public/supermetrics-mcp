@@ -43,6 +43,9 @@ Before the first write on a platform, call `supermetrics_guide` with that platfo
   you send replaces that whole list, so send its complete value (all locations, all
   interests), and `[]` clears it (not on Snapchat). For Google and Microsoft keywords,
   `ad_groups[].add_keywords` / `remove_keywords` append and remove without touching the rest.
+  On Google Ads, `targeting.keywords` replaces the whole list and deletes any keyword left out.
+  To pause or enable one keyword use `ad_groups[].update_keywords` (`text`, `match_type`,
+  `status`).
   TikTok and LinkedIn: target existing ad groups through `ad_groups[].targeting`.
 - **Confirm budgets in writing** before submitting. State the amount, the currency and
   whether it is daily or lifetime.
@@ -69,6 +72,8 @@ Platform quirks worth knowing before you build the payload:
   required. Performance Max images must be 1.91:1, 1:1 or 4:5 — 16:9 and 9:16 are rejected.
 - **Meta**: budget sits on the campaign under CBO, on each ad set under ABO. Carousels use
   `carousel_cards`, not `assets`.
+  `descriptions` is the primary text (the message above the media); Meta's own description is
+  `link_descriptions`. Send `descriptions`; other spellings are read for compatibility only.
 - **TikTok**: a video creative takes a public `asset_url` (uploaded and processed by TikTok
   before the ad is created) or the `asset_id` of an already-uploaded video.
 - **LinkedIn**: set `format` in the ad set's `platform_settings` (`SINGLE_IMAGE`, `VIDEO`,
