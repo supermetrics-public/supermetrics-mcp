@@ -139,7 +139,7 @@ Safety:
 - **PMax needs two approvals**: the campaign, then its asset groups, which stay paused separately.
 - Confirm budget in writing first: amount, currency, daily vs lifetime.
 - Check `write_status` and `failures`; partial success happens, and blind retries duplicate.
-- Adding keywords: a keyword that wasn't added is named in the response notes with the reason — report it.
+- Adding keywords: a keyword that wasn't added is listed in `failures` with the reason — report it.
 
 Logged at [hub.supermetrics.com/campaign-history](https://hub.supermetrics.com/campaign-history).
 Re-read after writing; state what changed and what is still paused.
