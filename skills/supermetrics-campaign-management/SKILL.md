@@ -87,16 +87,15 @@ Platform quirks worth knowing before you build the payload:
 Pass `campaign_id` to update. Only the fields you send change. Campaign type and objective
 are fixed at creation and cannot be changed afterwards.
 
-Partial success is possible on multi-entity writes. Always check `write_status` and
-`failures` in the response — do not assume success and do not blindly retry, which can
-create duplicates.
+A write's outcome is `write_status`: `applied`, `partial_failure` or `failed`. `failures` lists each change that was not applied. Do not assume success, and do not blindly retry, which can create duplicates.
 
 If the result includes `approval_ref`, the account needs human approval and the change is not
 applied yet. Tell the user, do not resend the write, and check the outcome later with
 `campaign_and_resource_get` (`resource_type: "approval_status"`, `params.approval_ref`).
 
-When adding Google Ads keywords, read the response notes: a keyword that wasn't added is named
-there with the reason. Report those to the user rather than assuming every keyword landed.
+## Reading a write result
+
+Only tell the user a write is done when `write_status` is `applied`. For `partial_failure` or `failed`, relay each entry in `failures` with its reason. `notes` is optional context. `success: true` only means the call completed, not that the change applied.
 
 ## After writing
 
