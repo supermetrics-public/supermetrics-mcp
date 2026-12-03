@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `supermetrics-marketing-data-queries` skill (Meta Ads reference): Meta Collection ads can be created through
+  `manage_campaign` with `creative.collection_properties`; the write-back section lists the keys and notes that
+  each new Instant Experience is published on the Page and cannot be edited or removed.
 - `supermetrics-get-started` and `supermetrics-campaign-management` skills: with write access off,
   a campaign change that can be sent for approval (`approval_available: true` in `write_readiness`)
   goes ahead to the approval link instead of sending the user to the write settings first.

@@ -152,6 +152,12 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
   does not work for video. To boost a post set `object_story_id` =
   `{page_id}_{post_id}` (IDs via `resource_type="posts"`); CTA and URL are inherited.
   `creative_picker` when there's no asset yet.
+- **Collection ads** — `creative.collection_properties` with `product_set_id` (a product set id, not a
+  catalog), `cover.photo_id` (a photo already on the Page; `cover.image_url` is not supported) and
+  `button.text` + `button.url`, or `instant_experience_id` alone to reuse a published Collection Instant
+  Experience. Each new Instant Experience is published on the Page and can never be edited or removed.
+  The ad is created paused unless it sends its own `status`. Rules and refusal reasons:
+  `supermetrics_guide(mode="facebook_meta_capabilities")`.
 - **Update** — pass `campaign_id`; only sent fields change. Objective is fixed at creation; ABO
   campaigns can't switch bidding strategy.
 - **`targeting` updates per field.** Omitted fields are kept; a field you send replaces that whole
