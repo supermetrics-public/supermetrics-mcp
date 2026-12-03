@@ -23,7 +23,7 @@ A Supermetrics account with a 14-day free trial is created automatically on firs
 ## Tools
 
 data_query, get_async_query_results, data_source_discovery, accounts_discovery, field_discovery,
-get_today, instagram_insights, manage_social_media, get_user_and_team, manage_user_and_team,
+get_today, manage_social_media, get_user_and_team, manage_user_and_team,
 get_support_tickets, contact_supermetrics, get_business_context, manage_business_context,
 get_dashboards, manage_dashboards, supermetrics_guide, marketing_utilities, manage_campaign,
 campaign_and_resource_get, read_audits_and_monitors, manage_audits_and_monitors, creative_picker

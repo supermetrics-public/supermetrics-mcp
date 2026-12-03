@@ -23,8 +23,10 @@ Before the first write on a platform, call `supermetrics_guide` with that platfo
 1. Campaign writes must be enabled per advertising account at
    [hub.supermetrics.com/write-settings](https://hub.supermetrics.com/write-settings), where the
    account owner also sets an approval level: no human approval, going live, budget + going live,
-   or all live changes. If a write is refused with `WRITE_ACCESS_NOT_ENABLED`, give the user the
-   link in the error and call `supermetrics_guide` with `mode: write_access` for the steps.
+   or all live changes. While it is off, a change from the person who connected the account is
+   sent for approval instead of refused (`write_readiness` shows `approval_available: true`), and
+   the approval can turn write access on. If a write is refused with `WRITE_ACCESS_NOT_ENABLED`, give
+   the user the link in the error and call `supermetrics_guide` with `mode: write_access` for the steps.
 2. Read before you write. `campaign_and_resource_get` shows current state — campaigns,
    budgets, audiences. For ad groups, ads and keywords pass `params.campaign_id` with
    `params.campaign_detail_level` (`ad_group` or `full`). Never update a campaign you have not read.
@@ -43,6 +45,9 @@ Before the first write on a platform, call `supermetrics_guide` with that platfo
   you send replaces that whole list, so send its complete value (all locations, all
   interests), and `[]` clears it (not on Snapchat). For Google and Microsoft keywords,
   `ad_groups[].add_keywords` / `remove_keywords` append and remove without touching the rest.
+  On Google Ads, `targeting.keywords` replaces the whole list and deletes any keyword left out.
+  To pause or enable one keyword use `ad_groups[].update_keywords` (`text`, `match_type`,
+  `status`).
   TikTok and LinkedIn: target existing ad groups through `ad_groups[].targeting`.
 - **Confirm budgets in writing** before submitting. State the amount, the currency and
   whether it is daily or lifetime.
@@ -69,6 +74,8 @@ Platform quirks worth knowing before you build the payload:
   required. Performance Max images must be 1.91:1, 1:1 or 4:5 — 16:9 and 9:16 are rejected.
 - **Meta**: budget sits on the campaign under CBO, on each ad set under ABO. Carousels use
   `carousel_cards`, not `assets`.
+  `descriptions` is the primary text (the message above the media); Meta's own description is
+  `link_descriptions`. Send `descriptions`; other spellings are read for compatibility only.
 - **TikTok**: a video creative takes a public `asset_url` (uploaded and processed by TikTok
   before the ad is created) or the `asset_id` of an already-uploaded video.
 - **LinkedIn**: set `format` in the ad set's `platform_settings` (`SINGLE_IMAGE`, `VIDEO`,

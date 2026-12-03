@@ -68,7 +68,7 @@ Use `action: publish` with `content_type`, `caption` and one media source:
 
 ## Comments and reviews
 
-- `list_comments` with `media_id`. Find recent post IDs with `instagram_insights` or `data_query` (ds_id `IGI`), the share or post IDs for `LIP`, or the `video_id` for `TIKBA`.
+- `list_comments` with `media_id`. Find recent post IDs with `data_query` (ds_id `IGI`), the share or post IDs for `LIP`, or the `video_id` for `TIKBA`.
 - Reply with `action: comment` and `comment_id`; hide, unhide or delete with `moderate_comment`; turn comments on or off with `update_post` and `media_id`. Dry-run each with `validate_only: true` first.
 - LinkedIn can't hide comments, threads replies one level deep and shows commenters as LinkedIn IDs, not names.
 - Google Business Profile: `list_comments` without `media_id` lists the location's reviews with their rating. A reply replaces the previous one; deleting removes only your reply, not the review.
@@ -76,4 +76,4 @@ Use `action: publish` with `content_type`, `caption` and one media source:
 
 ## After publishing
 
-Analyse results later with `instagram_insights` or `data_query` (`IGI` for Instagram, `LIP` for LinkedIn page posts, `TIKBA` for TikTok videos and photo posts, `GMB` for Google Business Profile), following the `supermetrics-marketing-data-queries` skill.
+Analyse results later with `data_query` (`IGI` for Instagram, `LIP` for LinkedIn page posts, `TIKBA` for TikTok videos and photo posts, `GMB` for Google Business Profile), following the `supermetrics-marketing-data-queries` skill.
