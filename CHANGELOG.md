@@ -18,6 +18,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   goes ahead to the approval link instead of sending the user to the write settings first.
 - `supermetrics-audits-and-monitors` skill: monitors also cover LinkedIn Ads (metrics, landing
   page and naming convention checks).
+- `supermetrics-audits-and-monitors` skill: audits also cover ChatGPT Ads accounts.
+- `supermetrics-audits-and-monitors` skill: monitors also cover ChatGPT Ads, TikTok Ads and
+  Snapchat Marketing (metrics, landing page and naming convention checks), Facebook Insights
+  (metrics and post link checks) and Instagram Insights (metrics and profile website checks).
 - The `instagram_insights` tool is no longer listed by the server: it duplicated `data_query`. The
   skills, README and GEMINI.md now point to `data_query` with `ds_id` `IGI` (or `FB`, `FA`, `IGPD2`).
 
