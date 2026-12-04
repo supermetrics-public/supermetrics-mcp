@@ -71,7 +71,7 @@ creative yet, open `creative_picker` to browse, upload, AI-generate or import on
 Platform quirks worth knowing before you build the payload:
 
 - **Google Ads**: 3–15 headlines (30 chars), 2–4 descriptions (90 chars), `final_urls`
-  required. Performance Max images must be 1.91:1, 1:1 or 4:5 — 16:9 and 9:16 are rejected.
+  required. Performance Max images must be 1.91:1, 1:1, 4:5 or 9:16 — 16:9 is rejected.
 - **Meta**: budget sits on the campaign under CBO, on each ad set under ABO. Carousels use
   `carousel_cards`, not `assets`.
   `descriptions` is the primary text (the message above the media); Meta's own description is
