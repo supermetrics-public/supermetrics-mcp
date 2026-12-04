@@ -122,7 +122,7 @@ Read first with `campaign_and_resource_get(ds_id="AW", account_id=…)`. Never u
   `ad_groups[].ads[].creative`.
 - **Update** — pass `campaign_id`; only sent fields change; campaign type is fixed at creation.
 - **Creative** — 3–15 headlines (30 chars), 2–4 descriptions (90), `final_urls` required. Display adds
-  `long_headline` + `business_name`. PMax images must be 1.91:1, 1:1 or 4:5; 16:9 and 9:16 are
+  `long_headline` + `business_name`. PMax images must be 1.91:1, 1:1, 4:5 or 9:16; 16:9 is
   rejected. Media via `asset_url` | `asset_id` | `upload_ref` from `creative_picker`.
 - **Keywords** — `add_keywords`/`remove_keywords` append and remove; `targeting.keywords` **replaces
   the whole set**; negatives go in `targeting.negative_keywords`, never in `keywords`.
