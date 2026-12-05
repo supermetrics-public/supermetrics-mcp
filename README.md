@@ -276,7 +276,7 @@ This repository is available under the [MIT License](LICENSE).
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) and the [Supermetrics privacy policy](https://supermetrics.com/privacy-policy).
+Supermetrics is ISO 27001 certified, completes a SOC 2 Type II audit every year, and is GDPR and CCPA compliant. See [SECURITY.md](SECURITY.md), the [security overview](https://supermetrics.com/security) and the [Supermetrics privacy policy](https://supermetrics.com/privacy-policy).
 
 ## Support
 

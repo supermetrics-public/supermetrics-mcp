@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `SECURITY.md`, `README.md` and `llms.txt`: state Supermetrics' certifications (ISO 27001, yearly SOC 2
+  Type II audit, GDPR and CCPA) and how credentials and campaign changes are handled, with a link to
+  the security overview at supermetrics.com/security.
 - `supermetrics-marketing-data-queries` skill (Meta Ads reference): Meta Collection ads can be created through
   `manage_campaign` with `creative.collection_properties`; the write-back section lists the keys and notes that
   each new Instant Experience is published on the Page and cannot be edited or removed.
