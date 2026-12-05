@@ -36,6 +36,10 @@ campaign_and_resource_get, read_audits_and_monitors, manage_audits_and_monitors,
 - Gemini CLI: `gemini extensions install https://github.com/supermetrics-public/supermetrics-mcp`
 - Cursor, VS Code, Zed, Windsurf, Cline, n8n: point the client at the server URL over streamable HTTP.
 
+## Security
+
+ISO 27001 certified, SOC 2 Type II audited every year, GDPR and CCPA compliant. OAuth 2.0 sign-in; data source credentials stay with Supermetrics and are never passed to the AI client. Campaign write access is off until enabled per ad account, and new campaigns are created paused.
+
 ## Docs
 
 - Repository README: https://github.com/supermetrics-public/supermetrics-mcp
@@ -44,3 +48,4 @@ campaign_and_resource_get, read_audits_and_monitors, manage_audits_and_monitors,
 - Server changelog: https://mcp.supermetrics.com/changelog
 - LLM reference: https://mcp.supermetrics.com/llms-full.txt
 - Knowledge base: https://docs.supermetrics.com/
+- Security overview: https://supermetrics.com/security
