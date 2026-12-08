@@ -2,14 +2,15 @@
 name: supermetrics-ecommerce-roas-analysis
 description: >-
   Analyzes ecommerce paid acquisition from live ad and store data: blended and per-platform ROAS
-  with day-of-week patterns, promo cost-per-purchase anomaly alerts, SKU-level ad performance
-  and margin, new vs returning customer ROAS, AOV and free-shipping thresholds, subscription
+  with day-of-week patterns, promo cost-per-purchase anomaly alerts, SKU-level ad performance and
+  margin, new vs returning customer ROAS, AOV and free-shipping thresholds, subscription
   retention cohorts and pre-promo (BFCM) planning. Covers Shopify, BigCommerce, WooCommerce,
-  Recharge and Stripe alongside Google Ads, Meta Ads and TikTok Ads. Use when the user asks
-  "what's our blended ROAS this month", "is our Black Friday cost per purchase spiking", "which
-  products should we push in ads", or "are ads acquiring new customers or returning ones". Don't
-  use for channel budget pacing (use supermetrics-budget-pacing-allocation) or leadership CAC
-  and LTV reports (use supermetrics-executive-marketing-report).
+  Recharge and Stripe alongside Google Ads, Meta Ads and TikTok Ads. Metrics come from the
+  Supermetrics data_query tool. Use when the user asks "what's our blended ROAS this month", "is
+  our Black Friday cost per purchase spiking", "which products should we push in ads", or "are
+  ads acquiring new customers or returning ones". Don't use for channel budget pacing (use
+  supermetrics-budget-pacing-allocation) or leadership CAC and LTV reports (use
+  supermetrics-executive-marketing-report).
 ---
 
 # Ecommerce roas analysis
@@ -258,7 +259,7 @@ Chart choices, principles and gotchas for this area: [references/ecommerce-marke
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

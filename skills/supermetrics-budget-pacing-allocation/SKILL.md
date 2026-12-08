@@ -5,11 +5,11 @@ description: >-
   budget with a month-end forecast and off-pace flags per channel, cross-channel ROAS or CPA
   benchmarking with attribution caveats, and modelled budget shifts that account for diminishing
   returns, with a finance-ready memo. Covers Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads,
-  Microsoft Advertising and other connected ad platforms. Use when the user asks "are we on
-  track to hit our monthly budget", "what will we spend by month end", "where should the next
-  euro go", or "model a budget shift between channels". Don't use for finding spend to cut (use
-  supermetrics-wasted-spend-audit) or annual budget planning for leadership (use
-  supermetrics-executive-marketing-report).
+  Microsoft Advertising and other connected ad platforms. Metrics come from the Supermetrics
+  data_query tool. Use when the user asks "are we on track to hit our monthly budget", "what will
+  we spend by month end", "where should the next euro go", or "model a budget shift between
+  channels". Don't use for finding spend to cut (use supermetrics-wasted-spend-audit) or annual
+  budget planning for leadership (use supermetrics-executive-marketing-report).
 ---
 
 # Budget pacing and allocation
@@ -147,7 +147,7 @@ Chart choices, principles and gotchas for this area: [references/marketing-leade
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.
