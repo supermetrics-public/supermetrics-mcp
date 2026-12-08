@@ -37,8 +37,8 @@ Monitors run on a schedule and notify by email or Slack.
 
 | Type | Platforms | Checks |
 |---|---|---|
-| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights, Shopify | A metric crosses a threshold (Shopify: stock, margin, orders), optionally filtered by dimension (for example sessions from one channel) |
-| `page_check` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Facebook Insights, Instagram Insights | Ad landing pages (Facebook Insights: post links; Instagram Insights: the profile website) return the expected status code without too many redirects |
+| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights, Google Search Console, Shopify | A metric crosses a threshold (Shopify: stock, margin, orders), optionally filtered by dimension (for example sessions from one channel) |
+| `page_check` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Facebook Insights, Instagram Insights, Google Search Console | Ad landing pages (Facebook Insights: post links; Instagram Insights: the profile website; Google Search Console: pages shown in search results) return the expected status code without too many redirects |
 | `naming_convention` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Display & Video 360, Shopify | Campaign or ad names (Shopify: SKUs and product titles) follow the team's segments and delimiter |
 
 1. **Pick the type and platform**, then get the schema: `read_audits_and_monitors` with `action: schema`, `monitor_type` and `ds_id`. Allowed values for entity, url_field and date_range differ by ds_id and monitor_type: use the schema for that exact pair, not values from another source or type.
