@@ -163,9 +163,26 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
 - **`targeting` updates per field.** Omitted fields are kept; a field you send replaces that whole
   list, so send its complete value. `[]` clears a field.
   Campaign-level targeting is applied to every existing ad set. `advantage_audience` toggles Advantage+.
+- **Placements.** For an exact set per platform send `facebook_positions`, `instagram_positions`,
+  `messenger_positions`, `audience_network_positions` or `threads_positions` in `targeting`; each is
+  sent to Meta as given and replaces that platform's positions only. `placements` is the generic
+  shorthand (`feed`, `reels`, `story`) for Facebook and Instagram, and also takes `notification`
+  (Facebook) and `explore_home` (Instagram); `placements: []` resets every platform's positions.
+  Values: Facebook `feed` `right_hand_column` `marketplace` `story` `search` `instream_video`
+  `facebook_reels` `facebook_reels_overlay` `profile_feed` `notification`; Instagram `stream` `story`
+  `explore_home` `reels` `profile_feed` `ig_search` `profile_reels`; Messenger `sponsored_messages`;
+  Audience Network `classic` `rewarded_video`; Threads `threads_stream`. A retired or unknown value,
+  an empty list, Messenger `story`, or a Facebook or Instagram list that disagrees with `placements`
+  or `excluded_placements` sent beside it is refused with the key and value named. Meta's rules apply:
+  `marketplace`, `search`, `profile_feed` and `notification` need Facebook `feed`; Facebook `story`
+  needs `feed` or `instagram_positions` `story`, and `devices`, if sent, must include mobile;
+  `sponsored_messages` runs alone with `platforms` exactly `messenger`; `threads_stream` needs
+  `instagram_positions` `stream`, and `platforms`, if sent, must include `instagram` and `threads`.
+  A list for a platform missing from `platforms` is reported as not applied.
+  Reads still return only the flat `placements` list, so do not expect the per-platform lists back.
 - **Advantage+ placements** has no switch: it is on only while `targeting` has no `platforms`,
-  `devices`, `placements` or `excluded_placements`; sending any of them turns it off. `placements` and
-  `excluded_placements` set Facebook and Instagram positions only; on an ad set without a stored platform
+  `devices`, `placements` or `excluded_placements`; sending any of them turns it off. `excluded_placements`
+  sets Facebook and Instagram positions only; on an ad set without a stored platform
   list, Meta's other default platforms (such as Audience Network and Messenger) still apply, so send
   `platforms` only to choose which platforms serve.
 

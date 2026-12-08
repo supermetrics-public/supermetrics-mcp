@@ -13,6 +13,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `supermetrics-marketing-data-queries` skill (Meta Ads reference): ad set placements can be set per platform with
+  `facebook_positions`, `instagram_positions`, `messenger_positions`, `audience_network_positions` and
+  `threads_positions`; lists their values and Meta's dependency rules, and that `placements` also takes
+  `notification` and `explore_home`.
 - `SECURITY.md`, `README.md` and `llms.txt`: state Supermetrics' certifications (ISO 27001, yearly SOC 2
   Type II audit, GDPR and CCPA) and how credentials and campaign changes are handled, with a link to
   the security overview at supermetrics.com/security.
