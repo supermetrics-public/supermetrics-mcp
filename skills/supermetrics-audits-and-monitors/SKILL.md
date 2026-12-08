@@ -2,9 +2,9 @@
 name: supermetrics-audits-and-monitors
 description: >-
   Runs a health audit of a Google Ads, Facebook Ads, Snapchat Marketing, LinkedIn Ads, TikTok Ads,
-  Microsoft Ads or ChatGPT Ads account over the last 7–90 days, showing how it performs and what's
+  Microsoft Ads or ChatGPT Ads account over 7–90 days, showing how it performs and what's
   wrong, and sets up scheduled monitors that alert by email or Slack: metric thresholds on those
-  ad platforms, DV360, Google Analytics 4 and Facebook or Instagram Insights, link checks for
+  ad platforms, DV360, Google Analytics 4, Facebook or Instagram Insights and YouTube, link checks for
   broken or redirecting URLs, and naming convention checks. Findings are grouped by severity
   across tracking, delivery, waste, efficiency, allocation, change and upside. Use when asked to
   "audit my Google Ads account", "how is my Google Ads account performing", "what's wrong with my
@@ -37,7 +37,7 @@ Monitors run on a schedule and notify by email or Slack.
 
 | Type | Platforms | Checks |
 |---|---|---|
-| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights | A metric crosses a threshold, optionally filtered by dimension (for example sessions from one channel) |
+| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights, YouTube | A metric crosses a threshold (YouTube: per channel or per video), optionally filtered by dimension (for example sessions from one channel) |
 | `page_check` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Facebook Insights, Instagram Insights | Ad landing pages (Facebook Insights: post links; Instagram Insights: the profile website) return the expected status code without too many redirects |
 | `naming_convention` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Display & Video 360 | Campaign or ad names follow the team's segments and delimiter |
 
