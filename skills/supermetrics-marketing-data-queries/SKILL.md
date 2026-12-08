@@ -1,15 +1,16 @@
 ---
 name: supermetrics-marketing-data-queries
 description: >-
-  Queries live marketing data through Supermetrics without failed queries: data source
-  discovery, accounts, report types, field IDs, date ranges, period comparisons, filters,
-  reading results by field ID and fixing errors or empty results. Covers Google Ads, Meta Ads,
-  GA4, LinkedIn Ads, TikTok Ads, Microsoft Advertising, Instagram, Shopify, HubSpot, Search
-  Console and every other connected source, with per-platform field references. Use when the
-  user asks "pull last month's spend and conversions from Meta", "compare Google Ads clicks to
-  the previous period", "show GA4 sessions by source", or "why did my query return no data".
-  Don't use for first-time setup or connecting a source (use supermetrics-get-started) or for
-  changing campaigns (use supermetrics-campaign-management).
+  Queries live marketing data with the Supermetrics data_query tool without failed queries:
+  data_source_discovery, accounts_discovery and field_discovery, report types, date ranges,
+  period comparisons, filters, polling get_async_query_results, reading results by field ID and
+  fixing errors or empty results. Covers Google Ads, Meta Ads, GA4, LinkedIn Ads, TikTok Ads,
+  Microsoft Advertising, Instagram, Shopify, HubSpot, Search Console and every other connected
+  source, with per-platform field references. Use when the user asks "pull last month's spend and
+  conversions from Meta", "compare Google Ads clicks to the previous period", "show GA4 sessions
+  by source", or "why did my query return no data". Don't use for first-time setup or connecting
+  a source (use supermetrics-get-started) or for changing campaigns (use
+  supermetrics-campaign-management).
 ---
 
 # Querying marketing data with Supermetrics

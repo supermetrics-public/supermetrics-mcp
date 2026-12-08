@@ -13,6 +13,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Analysis and reporting skills, `supermetrics-marketing-data-queries` and `supermetrics-live-dashboards`:
+  the skill descriptions name the `data_query` tool as where metrics come from, and the analysis skills
+  list the tool chain (`data_source_discovery` → `accounts_discovery` → `field_discovery` → `data_query`
+  → `get_async_query_results`), so clients that load connector tools on demand find `data_query`.
 - `SECURITY.md`, `README.md` and `llms.txt`: state Supermetrics' certifications (ISO 27001, yearly SOC 2
   Type II audit, GDPR and CCPA) and how credentials and campaign changes are handled, with a link to
   the security overview at supermetrics.com/security.

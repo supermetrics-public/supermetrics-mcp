@@ -2,14 +2,14 @@
 name: supermetrics-seo-and-content-performance
 description: >-
   Analyzes content and SEO performance from live data: Google Search Console and GA4 page audits
-  that classify pages as growing, decaying or stuck on page two, content gaps against
-  competitors using Ahrefs or Semrush, content's role in conversion paths, which content assets
-  deserve paid promotion, newsletter performance, and video performance across YouTube, TikTok,
-  Instagram and LinkedIn. Use when the user asks "which blog posts are losing organic traffic",
-  "what keywords do competitors rank for that we don't", "which content drives conversions", or
-  "which whitepaper should we promote". Don't use for landing page conversion problems on paid
-  traffic (use supermetrics-funnel-and-tracking-audit) or webinar and gated-content funnels (use
-  supermetrics-event-and-webinar-roi).
+  that classify pages as growing, decaying or stuck on page two, content gaps against competitors
+  using Ahrefs or Semrush, content's role in conversion paths, which content assets deserve paid
+  promotion, newsletter performance, and video performance across YouTube, TikTok, Instagram and
+  LinkedIn. Metrics come from the Supermetrics data_query tool. Use when the user asks "which
+  blog posts are losing organic traffic", "what keywords do competitors rank for that we don't",
+  "which content drives conversions", or "which whitepaper should we promote". Don't use for
+  landing page conversion problems on paid traffic (use supermetrics-funnel-and-tracking-audit)
+  or webinar and gated-content funnels (use supermetrics-event-and-webinar-roi).
 ---
 
 # Seo and content performance
@@ -233,7 +233,7 @@ Chart choices, principles and gotchas for this area: [references/content-markete
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

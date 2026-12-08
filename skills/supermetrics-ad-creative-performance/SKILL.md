@@ -4,11 +4,12 @@ description: >-
   Analyzes ad creative performance from live data: detects ad fatigue (frequency above about 3.5
   with CTR falling week over week), ranks creative test variants and formats by CPA or ROAS,
   identifies winning hooks and angles, recommends refreshes prioritized by spend, and drafts new
-  copy variations and a creative-team brief. Covers Meta Ads, TikTok Ads, LinkedIn Ads and
-  Google Ads. Use when the user asks "are my ads getting tired", "which creative won this test",
-  "is video beating static", or "write new ad variations based on the winners". Don't use for
-  campaign-level week-over-week reviews (use supermetrics-campaign-performance-review) or for
-  uploading new ads to the platform (use supermetrics-campaign-management).
+  copy variations and a creative-team brief. Covers Meta Ads, TikTok Ads, LinkedIn Ads and Google
+  Ads. Metrics come from the Supermetrics data_query tool. Use when the user asks "are my ads
+  getting tired", "which creative won this test", "is video beating static", or "write new ad
+  variations based on the winners". Don't use for campaign-level week-over-week reviews (use
+  supermetrics-campaign-performance-review) or for uploading new ads to the platform (use
+  supermetrics-campaign-management).
 ---
 
 # Ad creative performance
@@ -92,7 +93,7 @@ Chart choices, principles and gotchas for this area: [references/performance-mar
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

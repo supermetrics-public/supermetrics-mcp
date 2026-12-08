@@ -1,15 +1,15 @@
 ---
 name: supermetrics-b2b-pipeline-analysis
 description: >-
-  Analyzes B2B demand generation from live ad, GA4 and CRM data: cost per lead on LinkedIn Ads
-  vs Meta Ads, pipeline and cost per opportunity by channel, MQL-to-SQL conversion by lead
-  source, ABM target-account coverage and engagement, and how email nurture interacts with paid
+  Analyzes B2B demand generation from live ad, GA4 and CRM data: cost per lead on LinkedIn Ads vs
+  Meta Ads, pipeline and cost per opportunity by channel, MQL-to-SQL conversion by lead source,
+  ABM target-account coverage and engagement, and how email nurture interacts with paid
   acquisition. Covers HubSpot, Salesforce, Pipedrive, Mailchimp, Klaviyo and other connected CRM
-  and email platforms. Use when the user asks "which channel creates the most pipeline",
-  "compare our LinkedIn and Facebook lead gen", "which lead sources turn into SQLs", or "how
-  engaged are our ABM target accounts". Don't use for event or webinar ROI and attendee pipeline
-  (use supermetrics-event-and-webinar-roi) or board-level CAC and LTV reporting (use
-  supermetrics-executive-marketing-report).
+  and email platforms. Metrics come from the Supermetrics data_query tool. Use when the user asks
+  "which channel creates the most pipeline", "compare our LinkedIn and Facebook lead gen", "which
+  lead sources turn into SQLs", or "how engaged are our ABM target accounts". Don't use for event
+  or webinar ROI and attendee pipeline (use supermetrics-event-and-webinar-roi) or board-level
+  CAC and LTV reporting (use supermetrics-executive-marketing-report).
 ---
 
 # B2b pipeline analysis
@@ -233,7 +233,7 @@ Chart choices, principles and gotchas for this area: [references/demand-gen-guid
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

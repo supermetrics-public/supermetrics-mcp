@@ -2,14 +2,14 @@
 name: supermetrics-funnel-and-tracking-audit
 description: >-
   Audits the path from ad click to conversion with live data: reconciles ad platform clicks and
-  conversions with GA4 sessions and key events by channel, flags click-to-session gaps that
-  point to broken UTMs or tracking, finds implausible CPAs, and diagnoses landing pages that get
-  traffic but fail to convert, with a fix list for the web team. Covers Google Ads, LinkedIn
-  Ads, Meta Ads, GA4, Adobe Analytics and HubSpot. Use when the user asks "do my ad clicks match
-  GA4 sessions", "is my conversion tracking broken", "which landing pages leak traffic", or "can
-  I trust these platform numbers". Don't use for routine week-over-week performance reviews (use
-  supermetrics-campaign-performance-review) or organic search and content audits (use
-  supermetrics-seo-and-content-performance).
+  conversions with GA4 sessions and key events by channel, flags click-to-session gaps that point
+  to broken UTMs or tracking, finds implausible CPAs, and diagnoses landing pages that get
+  traffic but fail to convert, with a fix list for the web team. Covers Google Ads, LinkedIn Ads,
+  Meta Ads, GA4, Adobe Analytics and HubSpot. Metrics come from the Supermetrics data_query tool.
+  Use when the user asks "do my ad clicks match GA4 sessions", "is my conversion tracking
+  broken", "which landing pages leak traffic", or "can I trust these platform numbers". Don't use
+  for routine week-over-week performance reviews (use supermetrics-campaign-performance-review)
+  or organic search and content audits (use supermetrics-seo-and-content-performance).
 ---
 
 # Funnel and tracking audit
@@ -108,7 +108,7 @@ Chart choices, principles and gotchas for this area: [references/demand-gen-guid
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

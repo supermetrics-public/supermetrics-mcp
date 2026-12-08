@@ -4,11 +4,12 @@ description: >-
   Produces leadership-level marketing reporting from live data: 90-day cross-channel executive
   overviews, efficiency against committed targets (CAC, MER, payback, blended ROAS), CAC and LTV
   unit economics with cohort curves, annual budget planning with scenarios, and business cases
-  for a new ad channel, delivered as decks, memos or CMO emails. Use when the user asks "prepare
-  our quarterly marketing review for the board", "are we hitting our CAC target", "what is our
-  LTV to CAC ratio", or "build next year's marketing budget plan". Don't use for building a
-  live, shareable Studio dashboard (use supermetrics-live-dashboards) or weekly campaign-level
-  reviews (use supermetrics-campaign-performance-review).
+  for a new ad channel, delivered as decks, memos or CMO emails. Metrics come from the
+  Supermetrics data_query tool. Use when the user asks "prepare our quarterly marketing review
+  for the board", "are we hitting our CAC target", "what is our LTV to CAC ratio", or "build next
+  year's marketing budget plan". Don't use for building a live, shareable Studio dashboard (use
+  supermetrics-live-dashboards) or weekly campaign-level reviews (use
+  supermetrics-campaign-performance-review).
 ---
 
 # Executive marketing report
@@ -234,7 +235,7 @@ Chart choices, principles and gotchas for this area: [references/marketing-leade
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

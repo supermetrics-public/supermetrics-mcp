@@ -3,12 +3,13 @@ name: supermetrics-wasted-spend-audit
 description: >-
   Finds wasted ad spend from live data: search terms that cost money without converting,
   irrelevant query patterns, CPCs far above the campaign average, zero-conversion campaigns and
-  ads, and the monthly saving, then builds an upload-ready negative keyword list with match
-  types for Google Ads and Microsoft Advertising. Use when the user asks "where am I wasting
-  money on Google Ads", "which search terms should I exclude", "build me a negative keyword
-  list", or "what should I pause". Don't use for month-to-date pacing or moving budget between
-  channels (use supermetrics-budget-pacing-allocation) or for week-over-week performance changes
-  (use supermetrics-campaign-performance-review).
+  ads, and the monthly saving, then builds an upload-ready negative keyword list with match types
+  for Google Ads and Microsoft Advertising. Metrics come from the Supermetrics data_query tool.
+  Use when the user asks "where am I wasting money on Google Ads", "which search terms should I
+  exclude", "build me a negative keyword list", or "what should I pause". Don't use for
+  month-to-date pacing or moving budget between channels (use
+  supermetrics-budget-pacing-allocation) or for week-over-week performance changes (use
+  supermetrics-campaign-performance-review).
 ---
 
 # Wasted spend audit
@@ -60,7 +61,7 @@ Chart choices, principles and gotchas for this area: [references/performance-mar
 ## Before you analyze
 
 - Load saved targets, budgets and known context with `get_business_context` and judge results against them, not generic benchmarks.
-- Query correctly: follow the `supermetrics-marketing-data-queries` skill for discovery, field IDs and platform quirks.
+- Query correctly: metrics come from `data_query`, after `data_source_discovery` → `accounts_discovery` → `field_discovery`, with `get_async_query_results` when it returns a `schedule_id`. Follow the `supermetrics-marketing-data-queries` skill for field IDs and platform quirks.
 - Check tracking first. If platform conversions and GA4 or backend numbers disagree by more than 20%, or spend continues with zero conversions, say so before any optimization advice.
 - Pull, then analyze, as separate steps. Run one heavy query at a time.
 - Evidence discipline: treat changes on fewer than ~10 conversions as noise, ignore items under 1,000 impressions, don't call learning-phase campaigns failures, check for shared budgets before budget advice, and re-pull before conceding a disputed number.

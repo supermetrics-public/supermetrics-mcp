@@ -4,12 +4,12 @@ description: >-
   Plans, builds and publishes live, shareable marketing dashboards in Supermetrics Studio with
   manage_dashboards, pages that re-query the user's data on every view and can include campaign
   actions such as pausing a campaign or adjusting a budget. Covers choosing KPIs, proving each
-  query, a static preview before publishing, scoping shared accounts, and finding, editing or
-  reviewing the history of existing dashboards. Use when the user asks to "build a dashboard for
-  our weekly paid media review", "give me a shareable link my team can reopen", "make a live
-  budget pacing dashboard", or "edit my existing Studio dashboard". Don't use for a one-off
-  chart or table answer (use supermetrics-marketing-data-queries) or for leadership decks and
-  memos (use supermetrics-executive-marketing-report).
+  query with data_query, a static preview before publishing, scoping shared accounts, and
+  finding, editing or reviewing the history of existing dashboards. Use when the user asks to
+  "build a dashboard for our weekly paid media review", "give me a shareable link my team can
+  reopen", "make a live budget pacing dashboard", or "edit my existing Studio dashboard". Don't
+  use for a one-off chart or table answer (use supermetrics-marketing-data-queries) or for
+  leadership decks and memos (use supermetrics-executive-marketing-report).
 ---
 
 # Live dashboards in Supermetrics Studio
