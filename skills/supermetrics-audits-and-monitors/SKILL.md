@@ -1,7 +1,7 @@
 ---
 name: supermetrics-audits-and-monitors
 description: >-
-  Runs a health audit of a Google Ads, Facebook Ads, Snapchat Marketing, LinkedIn Ads, TikTok Ads,
+  Audits a Google Ads, Facebook Ads, Snapchat Marketing, LinkedIn Ads, TikTok Ads,
   Microsoft Ads or ChatGPT Ads account over 7–90 days, showing how it performs and what's
   wrong, and sets up scheduled monitors that alert by email or Slack: metric thresholds on those
   ad platforms, DV360, Google Analytics 4, Facebook or Instagram Insights, YouTube and Shopify, link checks for
