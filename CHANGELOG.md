@@ -35,6 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   YouTube (metrics on a channel or its videos).
 - The `instagram_insights` tool is no longer listed by the server: it duplicated `data_query`. The
   skills, README and GEMINI.md now point to `data_query` with `ds_id` `IGI` (or `FB`, `FA`, `IGPD2`).
+- `supermetrics-campaign-management` skill and the Google Ads reference: a write's outcome is read from `write_status` and `failures`, not from `notes`. A keyword that wasn't added is reported in `failures`.
 
 ## [2.4.0] - 2026-11-25
 
