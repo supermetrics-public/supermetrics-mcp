@@ -13,6 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `supermetrics-marketing-data-queries` skill (Meta Ads reference): lists four more placement values (Facebook
+  `biz_disco_feed`, Instagram `reels_overlay`, Messenger `messenger_home`, Audience Network `instream_video`)
+  and their rules.
 - `supermetrics-marketing-data-queries` skill (Meta Ads reference): ad set placements can be set per platform with
   `facebook_positions`, `instagram_positions`, `messenger_positions`, `audience_network_positions` and
   `threads_positions`; lists their values and Meta's dependency rules, and that `placements` also takes

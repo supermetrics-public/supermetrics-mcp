@@ -169,14 +169,15 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
   shorthand (`feed`, `reels`, `story`) for Facebook and Instagram, and also takes `notification`
   (Facebook) and `explore_home` (Instagram); `placements: []` resets every platform's positions.
   Values: Facebook `feed` `right_hand_column` `marketplace` `story` `search` `instream_video`
-  `facebook_reels` `facebook_reels_overlay` `profile_feed` `notification`; Instagram `stream` `story`
-  `explore_home` `reels` `profile_feed` `ig_search` `profile_reels`; Messenger `sponsored_messages`;
-  Audience Network `classic` `rewarded_video`; Threads `threads_stream`. A retired or unknown value,
+  `facebook_reels` `facebook_reels_overlay` `profile_feed` `notification` `biz_disco_feed`; Instagram `stream` `story`
+  `explore_home` `reels` `profile_feed` `ig_search` `profile_reels` `reels_overlay`; Messenger `sponsored_messages`
+  `messenger_home`; Audience Network `classic` `rewarded_video` `instream_video`; Threads `threads_stream`. A retired or unknown value,
   an empty list, Messenger `story`, or a Facebook or Instagram list that disagrees with `placements`
   or `excluded_placements` sent beside it is refused with the key and value named. Meta's rules apply:
-  `marketplace`, `search`, `profile_feed` and `notification` need Facebook `feed`; Facebook `story`
+  `marketplace`, `search`, `profile_feed`, `notification` and `biz_disco_feed` need Facebook `feed`; Facebook `story`
   needs `feed` or `instagram_positions` `story`, and `devices`, if sent, must include mobile;
-  `sponsored_messages` runs alone with `platforms` exactly `messenger`; `threads_stream` needs
+  `sponsored_messages` runs alone with `platforms` exactly `messenger`; `messenger_home` needs
+  Facebook or Instagram in `platforms` too; `threads_stream` needs
   `instagram_positions` `stream`, and `platforms`, if sent, must include `instagram` and `threads`.
   A list for a platform missing from `platforms` is reported as not applied.
   Reads still return only the flat `placements` list, so do not expect the per-platform lists back.
