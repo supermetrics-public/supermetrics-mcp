@@ -169,17 +169,24 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
   shorthand (`feed`, `reels`, `story`) for Facebook and Instagram, and also takes `notification`
   (Facebook) and `explore_home` (Instagram); `placements: []` resets every platform's positions.
   Values: Facebook `feed` `right_hand_column` `marketplace` `story` `search` `instream_video`
-  `facebook_reels` `facebook_reels_overlay` `profile_feed` `notification`; Instagram `stream` `story`
-  `explore_home` `reels` `profile_feed` `ig_search` `profile_reels`; Messenger `sponsored_messages`;
-  Audience Network `classic` `rewarded_video`; Threads `threads_stream`. A retired or unknown value,
-  an empty list, Messenger `story`, or a Facebook or Instagram list that disagrees with `placements`
-  or `excluded_placements` sent beside it is refused with the key and value named. Meta's rules apply:
-  `marketplace`, `search`, `profile_feed` and `notification` need Facebook `feed`; Facebook `story`
+  `facebook_reels` `facebook_reels_overlay` `profile_feed` `notification` `biz_disco_feed`; Instagram `stream` `story`
+  `explore_home` `reels` `profile_feed` `ig_search` `profile_reels` `reels_overlay`; Messenger `sponsored_messages`
+  `messenger_home`; Audience Network `classic` `rewarded_video` `instream_video`; Threads `threads_stream`.
+  Another value is refused unless the ad set already stores it; a retired value, an empty list, Messenger
+  `story`, or a Facebook or Instagram list that disagrees with `placements`
+  or `excluded_placements` sent beside it is always refused with the key and value named. Meta's rules apply:
+  `marketplace`, `search`, `profile_feed`, `notification` and `biz_disco_feed` need Facebook `feed`; Facebook `story`
   needs `feed` or `instagram_positions` `story`, and `devices`, if sent, must include mobile;
-  `sponsored_messages` runs alone with `platforms` exactly `messenger`; `threads_stream` needs
+  `sponsored_messages` runs alone with `platforms` exactly `messenger`; Meta refuses
+  `messenger_home` when `messenger` is the only platform (accepted beside `facebook` or `instagram`); this API
+  does not check it before the write; `threads_stream` needs
   `instagram_positions` `stream`, and `platforms`, if sent, must include `instagram` and `threads`.
   A list for a platform missing from `platforms` is reported as not applied.
-  Reads still return only the flat `placements` list, so do not expect the per-platform lists back.
+  Reads return both: each platform's own list exactly as stored, and the flat `placements` list, prefixed
+  (`facebook_feed`, `instagram_story`) where a bare name would be ambiguous; an unlisted stored value reads
+  prefixed in the flat list and bare in its own list. To keep or change positions, echo the per-platform keys,
+  which keep every stored value; the flat list cannot carry every stored position and sets Facebook and
+  Instagram only. A forecast or reach estimate names a dropped unlisted placement in `data.notes`.
 - **Advantage+ placements** has no switch: it is on only while `targeting` has no `platforms`,
   `devices`, `placements` or `excluded_placements`; sending any of them turns it off. `excluded_placements`
   sets Facebook and Instagram positions only; on an ad set without a stored platform
