@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"supermetrics": {
+			"type": "http",
+			"url": "https://mcp.supermetrics.com/mcp",
+			"placement": "server"
+		}
+	}
+}

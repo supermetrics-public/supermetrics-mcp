@@ -13,6 +13,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Cursor / Grok Bot plugin (`.cursor-plugin/plugin.json`, `mcp.json`, `assets/logo.svg`): align manifest with Cursor's plugin schema (`author.email`, `logo`, `category`, `tags`), add `mcp.json` with `"placement": "server"` for Grok Bot hosted MCP support, and add a square logo asset.
 - `supermetrics-marketing-data-queries` skill (Meta Ads reference): ad set placements can be set per platform with
   `facebook_positions`, `instagram_positions`, `messenger_positions`, `audience_network_positions` and
   `threads_positions`; lists their values (including `biz_disco_feed`, `reels_overlay`, `messenger_home`,
