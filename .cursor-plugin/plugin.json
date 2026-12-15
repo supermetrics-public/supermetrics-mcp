@@ -1,39 +1,55 @@
 {
 	"name": "supermetrics",
 	"version": "2.4.0",
-	"displayName": "Supermetrics",
-	"description": "Connect your AI agent to Supermetrics to query live performance from Google Ads, Meta Ads, GA4, LinkedIn Ads, TikTok Ads, Shopify, HubSpot and more, analyze campaigns, and manage ads.",
+	"displayName": "Supermetrics Marketing Analytics",
+	"description": "Query data, analyze performance & manage ad campaigns and social across 200+ platforms — Google Ads, Meta Ads, GA4, TikTok, LinkedIn, Shopify, HubSpot & more. Share live dashboards. No existing Supermetrics account needed.",
 	"author": {
 		"name": "Supermetrics",
-		"url": "https://supermetrics.com"
+		"email": "support@supermetrics.com"
 	},
-	"homepage": "https://github.com/supermetrics-public/supermetrics-mcp",
+	"homepage": "https://docs.supermetrics.com/docs/supermetrics-mcp-server",
 	"repository": "https://github.com/supermetrics-public/supermetrics-mcp",
 	"license": "MIT",
-	"keywords": [
+	"logo": "assets/logo.svg",
+	"category": "integrations",
+	"tags": [
+		"supermetrics",
 		"marketing",
 		"analytics",
 		"advertising",
+		"mcp"
+	],
+	"keywords": [
 		"supermetrics",
+		"marketing",
+		"analytics",
+		"advertising",
+		"ppc",
+		"seo",
+		"ecommerce",
+		"social-media",
 		"reporting",
 		"google-ads",
 		"facebook-ads",
 		"meta-ads",
 		"google-analytics",
 		"ga4",
+		"instagram",
 		"tiktok-ads",
 		"linkedin-ads",
+		"youtube",
 		"microsoft-ads",
+		"amazon-ads",
+		"pinterest",
+		"snapchat",
 		"shopify",
 		"hubspot",
+		"salesforce",
+		"klaviyo",
+		"search-console",
 		"roas",
 		"campaigns",
 		"dashboards"
 	],
-	"mcpServers": {
-		"supermetrics": {
-			"type": "http",
-			"url": "https://mcp.supermetrics.com/mcp"
-		}
-	}
+	"mcpServers": "./mcp.json"
 }

@@ -103,6 +103,10 @@ Open **Settings → MCP** and add:
 }
 ```
 
+### Grok Bot
+
+In Grok Bot, ask in chat to add the Supermetrics MCP server (`https://mcp.supermetrics.com/mcp`) or install the `supermetrics` plugin from the marketplace, approve the connection card, and sign in with your Supermetrics account.
+
 ### VS Code (Copilot agent mode)
 
 Use the install badge at the top of this page, or add the server to VS Code's top-level `servers`
