@@ -11,6 +11,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Antigravity plugin (`.antigravity-plugin/plugin.json`, `mcp_config.json`): packages the server and all
+  bundled skills for the Antigravity Marketplace, with a logo and three starter prompts. Sign-in uses
+  Antigravity's standard OAuth flow (DCR or CIMD), so no client ID is shipped.
+
 ### Changed
 
 - Cursor / Grok Bot plugin (`.cursor-plugin/plugin.json`, `mcp.json`, `assets/logo.svg`): align manifest with Cursor's plugin schema (`author.email`, `logo`, `category`, `tags`), add `mcp.json` with `"placement": "server"` for Grok Bot hosted MCP support, and add a square logo asset.
