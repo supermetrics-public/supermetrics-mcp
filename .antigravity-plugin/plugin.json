@@ -1,0 +1,41 @@
+{
+	"$schema": "https://antigravity.google/schemas/v1/plugin.json",
+	"name": "supermetrics",
+	"displayName": "Supermetrics Ads & Marketing Analytics",
+	"version": "2.4.0",
+	"description": "Analyze and manage your marketing with live data from Google Ads, Meta Ads, GA4, LinkedIn Ads, TikTok Ads, Shopify, HubSpot and 200+ other sources.",
+	"logo": "assets/logo.svg",
+	"suggestedPrompts": [
+		"Which of my Google Ads and Meta Ads campaigns had the best ROAS last month?",
+		"Find wasted ad spend in my accounts over the last 30 days",
+		"Build a weekly executive marketing report from my connected sources"
+	],
+	"author": {
+		"name": "Supermetrics",
+		"email": "support@supermetrics.com",
+		"url": "https://supermetrics.com"
+	},
+	"homepage": "https://docs.supermetrics.com/docs/supermetrics-mcp-server",
+	"repository": "https://github.com/supermetrics-public/supermetrics-mcp",
+	"license": "MIT",
+	"keywords": [
+		"supermetrics",
+		"marketing",
+		"marketing-analytics",
+		"advertising",
+		"reporting",
+		"google-ads",
+		"meta-ads",
+		"facebook-ads",
+		"ga4",
+		"linkedin-ads",
+		"tiktok-ads",
+		"microsoft-ads",
+		"shopify",
+		"hubspot",
+		"roas",
+		"budget-pacing",
+		"campaign-management",
+		"dashboards"
+	]
+}

@@ -149,6 +149,27 @@ gemini extensions install https://github.com/supermetrics-public/supermetrics-mc
 The extension ships a `GEMINI.md` context file so Gemini knows the discovery-then-query workflow
 before its first call.
 
+### Antigravity
+
+Install the plugin from **Customizations → Marketplace** in Antigravity, or from the command line:
+
+```bash
+agy plugin install supermetrics@antigravity-plugins-partners
+```
+
+The plugin includes the server and all [bundled skills](#bundled-skills). To add only the server,
+put this in Antigravity's `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "supermetrics": {
+      "serverUrl": "https://mcp.supermetrics.com/mcp"
+    }
+  }
+}
+```
+
 ### Other clients
 
 Supermetrics MCP works with any MCP-compatible client, including Windsurf, Cline, n8n, Microsoft Power Automate, Azure Logic Apps and Power Apps. Point the client at `https://mcp.supermetrics.com/mcp` over streamable HTTP.

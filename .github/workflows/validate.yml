@@ -41,6 +41,9 @@ jobs:
             .claude-plugin/plugin.json \
             .codex-plugin/plugin.json \
             .cursor-plugin/plugin.json \
+            .antigravity-plugin/plugin.json \
+            mcp_config.json \
+            assets/logo.svg \
             .gemini-plugin/plugin.json \
             GEMINI.md \
             llms.txt \
@@ -91,9 +94,26 @@ jobs:
 
           versions = {f: json.load(open(f))["version"] for f in (
               ".gemini-plugin/plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
-              ".cursor-plugin/plugin.json", "gemini-extension.json")}
+              ".cursor-plugin/plugin.json", ".antigravity-plugin/plugin.json", "gemini-extension.json")}
           if len(set(versions.values())) != 1:
               errors.append(f"plugin versions differ: {versions}")
+
+          # Antigravity Marketplace requirements (https://antigravity.google/docs/build-plugins).
+          ag = json.load(open(".antigravity-plugin/plugin.json"))
+          for key in ("name", "displayName", "description", "version", "logo", "suggestedPrompts", "author"):
+              if not ag.get(key):
+                  errors.append(f".antigravity-plugin/plugin.json: missing {key}")
+          if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", ag.get("name", "")):
+              errors.append(".antigravity-plugin/plugin.json: name must be lowercase kebab-case")
+          if re.match(r"(?i)(antigravity|gemini|claude|cursor)\b", ag.get("displayName", "")):
+              errors.append(".antigravity-plugin/plugin.json: displayName must not lead with another product's name")
+          if len(ag.get("suggestedPrompts", [])) > 3:
+              errors.append(".antigravity-plugin/plugin.json: at most 3 suggestedPrompts")
+          if not pathlib.Path(ag.get("logo", "")).is_file():
+              errors.append(".antigravity-plugin/plugin.json: logo must be a bundled file")
+          ag_mcp = json.load(open("mcp_config.json"))["mcpServers"]
+          if any("serverUrl" not in s and "url" not in s for s in ag_mcp.values()):
+              errors.append("mcp_config.json: each remote server needs serverUrl")
 
           print("\n".join(errors) or f"ok    {len(skill_dirs)} skills")
           sys.exit(1 if errors else 0)
