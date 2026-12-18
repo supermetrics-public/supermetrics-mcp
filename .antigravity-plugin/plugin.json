@@ -2,7 +2,7 @@
 	"$schema": "https://antigravity.google/schemas/v1/plugin.json",
 	"name": "supermetrics",
 	"displayName": "Supermetrics Ads & Marketing Analytics",
-	"version": "2.4.0",
+	"version": "2.5.0",
 	"description": "Analyze and manage your marketing with live data from Google Ads, Meta Ads, GA4, LinkedIn Ads, TikTok Ads, Shopify, HubSpot and 200+ other sources.",
 	"logo": "assets/logo.svg",
 	"suggestedPrompts": [
