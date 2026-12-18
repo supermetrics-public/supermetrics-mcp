@@ -1,10 +1,10 @@
 ---
 name: supermetrics-audits-and-monitors
 description: >-
-  Runs a health audit of a Google Ads, Facebook Ads, Snapchat Marketing, LinkedIn Ads, TikTok Ads,
+  Audits a Google Ads, Facebook Ads, Snapchat Marketing, LinkedIn Ads, TikTok Ads,
   Microsoft Ads or ChatGPT Ads account over 7–90 days, showing how it performs and what's
   wrong, and sets up scheduled monitors that alert by email or Slack: metric thresholds on those
-  ad platforms, DV360, Google Analytics 4, Facebook or Instagram Insights and YouTube, link checks for
+  ad platforms, DV360, Google Analytics 4, Facebook or Instagram Insights, YouTube and Shopify, link checks for
   broken or redirecting URLs, and naming convention checks. Findings are grouped by severity
   across tracking, delivery, waste, efficiency, allocation, change and upside. Use when asked to
   "audit my Google Ads account", "how is my Google Ads account performing", "what's wrong with my
@@ -37,9 +37,9 @@ Monitors run on a schedule and notify by email or Slack.
 
 | Type | Platforms | Checks |
 |---|---|---|
-| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights, YouTube | A metric crosses a threshold (YouTube: per channel or per video), optionally filtered by dimension (for example sessions from one channel) |
-| `page_check` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Facebook Insights, Instagram Insights | Ad landing pages (Facebook Insights: post links; Instagram Insights: the profile website) return the expected status code without too many redirects |
-| `naming_convention` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Display & Video 360 | Campaign or ad names follow the team's segments and delimiter |
+| `metrics` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Analytics 4, Google Display & Video 360, Facebook Insights, Instagram Insights, YouTube, Google Search Console, Shopify | A metric crosses a threshold (YouTube: per channel or per video; Shopify: stock, margin, orders), optionally filtered by dimension (for example sessions from one channel) |
+| `page_check` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Facebook Insights, Instagram Insights, Google Search Console | Ad landing pages (Facebook Insights: post links; Instagram Insights: the profile website; Google Search Console: pages shown in search results) return the expected status code without too many redirects |
+| `naming_convention` | Google Ads, Facebook Ads, Microsoft Ads, LinkedIn Ads, ChatGPT Ads, TikTok Ads, Snapchat Marketing, Google Display & Video 360, Shopify | Campaign or ad names (Shopify: SKUs and product titles) follow the team's segments and delimiter |
 
 1. **Pick the type and platform**, then get the schema: `read_audits_and_monitors` with `action: schema`, `monitor_type` and `ds_id`. Allowed values for entity, url_field and date_range differ by ds_id and monitor_type: use the schema for that exact pair, not values from another source or type.
 2. **Clarify** what to watch, the threshold and direction, over which period (one of the schema's `date_ranges`), how often (one of its `schedule_frequencies`), which accounts, the time zone, and who gets notified. Check `get_business_context` for an existing naming convention or targets.
