@@ -11,6 +11,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `supermetrics-audience-sync` skill: covers syncing first-party customer lists to Meta Custom Audiences and Google Customer Match, and sending offline/CRM conversion events to Meta Conversions API datasets.
+
+### Changed
+
+- `supermetrics-campaign-management` skill: links to `supermetrics-audience-sync` when a user wants to target, exclude, or seed a lookalike from a customer list that needs syncing or refreshing from a connected source.
+- `supermetrics-get-started` skill: lists audience and conversion sync alongside the existing capabilities.
+
 ## [2.5.0] - 2026-12-17
 
 ### Added
