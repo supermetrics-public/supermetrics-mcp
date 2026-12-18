@@ -47,7 +47,8 @@
 		"./google/skills/supermetrics-seo-and-content-performance/SKILL.md",
 		"./google/skills/supermetrics-wasted-spend-audit/SKILL.md",
 		"./google/skills/supermetrics-social-media-publishing/SKILL.md",
-		"./google/skills/supermetrics-audits-and-monitors/SKILL.md"
+		"./google/skills/supermetrics-audits-and-monitors/SKILL.md",
+		"./google/skills/supermetrics-audience-sync/SKILL.md"
 	],
 	"mcpServers": "./.mcp.json"
 }
