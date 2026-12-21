@@ -157,7 +157,8 @@ Install the plugin from **Customizations → Marketplace** in Antigravity, or fr
 agy plugin install supermetrics@antigravity-plugins-partners
 ```
 
-The plugin includes the server and all [bundled skills](#bundled-skills). To add only the server,
+The plugin lives in the `google/` folder of this repository and includes the server and the
+[bundled skills](#bundled-skills) with Google's stricter approval rules. To add only the server,
 put this in Antigravity's `mcp_config.json`:
 
 ```json
@@ -238,6 +239,11 @@ Python helper scripts (CSV in, table out) and report templates; agents that can 
 the same results directly.
 
 Clients without a plugin system get the same server and tools, and can import the skills through MCP skill discovery.
+
+The Antigravity and Gemini Agent plugins load `google/skills/`, a copy with stricter approval rules that Google's
+Marketplace review requires: an explicit approval step before every write, including campaign edits, dashboard
+publishes, social replies and moderation, monitor updates and posting to Slack or Drive.
+`scripts/build_google_skills.py` generates it from `skills/`; never edit `google/skills/` by hand.
 
 ## Data sources
 

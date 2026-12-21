@@ -159,11 +159,13 @@ def main():
     # Apply shift caps
     max_shift = args.max_shift_pct / 100
     capped = {}
+    uppers = {}
+    lowers = {}
     leftover = 0
     for ch, prop in proposed.items():
         current = optimizable[ch]["spend"]
-        upper = current * (1 + max_shift)
-        lower = current * (1 - max_shift)
+        upper = uppers[ch] = current * (1 + max_shift)
+        lower = lowers[ch] = current * (1 - max_shift)
         if prop > upper:
             leftover += prop - upper
             capped[ch] = upper
@@ -173,15 +175,28 @@ def main():
         else:
             capped[ch] = prop
 
-    # Distribute leftover proportionally to weight (capped)
+    # Spread the leftover evenly over the channels that can still move in its direction:
+    # extra spend to channels below their upper cap, a cut to channels above their lower cap.
+    # Each pass either places all of it or pins at least one more channel to a cap, so
+    # len(capped) + 1 passes always suffice.
+    for _ in range(len(capped) + 1):
+        if abs(leftover) <= 1:
+            break
+        if leftover > 0:
+            eligible = [ch for ch in capped if capped[ch] < uppers[ch]]
+        else:
+            eligible = [ch for ch in capped if capped[ch] > lowers[ch]]
+        if not eligible:
+            break
+        per_channel = leftover / len(eligible)
+        for ch in eligible:
+            moved = max(lowers[ch], min(uppers[ch], capped[ch] + per_channel))
+            leftover -= moved - capped[ch]
+            capped[ch] = moved
     if abs(leftover) > 1:
-        # Simple redistribution to channels that aren't already at their cap
-        eligible = [ch for ch in capped if capped[ch] < optimizable[ch]["spend"] * (1 + max_shift)]
-        if eligible:
-            per_channel = leftover / len(eligible)
-            for ch in eligible:
-                capped[ch] = max(optimizable[ch]["spend"] * (1 - max_shift),
-                                min(optimizable[ch]["spend"] * (1 + max_shift), capped[ch] + per_channel))
+        print(f"Shift caps (--max-shift-pct {args.max_shift_pct:g}) leave ${abs(leftover):,.2f} of the target "
+              f"{'unallocated' if leftover > 0 else 'over'}; proposed total differs from --target-spend.",
+              file=sys.stderr)
 
     # Build output
     out_rows = []

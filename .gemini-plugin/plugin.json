@@ -32,22 +32,22 @@
 		"dashboards"
 	],
 	"skills": [
-		"./skills/supermetrics-get-started/SKILL.md",
-		"./skills/supermetrics-marketing-data-queries/SKILL.md",
-		"./skills/supermetrics-campaign-management/SKILL.md",
-		"./skills/supermetrics-live-dashboards/SKILL.md",
-		"./skills/supermetrics-ad-creative-performance/SKILL.md",
-		"./skills/supermetrics-b2b-pipeline-analysis/SKILL.md",
-		"./skills/supermetrics-budget-pacing-allocation/SKILL.md",
-		"./skills/supermetrics-campaign-performance-review/SKILL.md",
-		"./skills/supermetrics-ecommerce-roas-analysis/SKILL.md",
-		"./skills/supermetrics-event-and-webinar-roi/SKILL.md",
-		"./skills/supermetrics-executive-marketing-report/SKILL.md",
-		"./skills/supermetrics-funnel-and-tracking-audit/SKILL.md",
-		"./skills/supermetrics-seo-and-content-performance/SKILL.md",
-		"./skills/supermetrics-wasted-spend-audit/SKILL.md",
-		"./skills/supermetrics-social-media-publishing/SKILL.md",
-		"./skills/supermetrics-audits-and-monitors/SKILL.md"
+		"./google/skills/supermetrics-get-started/SKILL.md",
+		"./google/skills/supermetrics-marketing-data-queries/SKILL.md",
+		"./google/skills/supermetrics-campaign-management/SKILL.md",
+		"./google/skills/supermetrics-live-dashboards/SKILL.md",
+		"./google/skills/supermetrics-ad-creative-performance/SKILL.md",
+		"./google/skills/supermetrics-b2b-pipeline-analysis/SKILL.md",
+		"./google/skills/supermetrics-budget-pacing-allocation/SKILL.md",
+		"./google/skills/supermetrics-campaign-performance-review/SKILL.md",
+		"./google/skills/supermetrics-ecommerce-roas-analysis/SKILL.md",
+		"./google/skills/supermetrics-event-and-webinar-roi/SKILL.md",
+		"./google/skills/supermetrics-executive-marketing-report/SKILL.md",
+		"./google/skills/supermetrics-funnel-and-tracking-audit/SKILL.md",
+		"./google/skills/supermetrics-seo-and-content-performance/SKILL.md",
+		"./google/skills/supermetrics-wasted-spend-audit/SKILL.md",
+		"./google/skills/supermetrics-social-media-publishing/SKILL.md",
+		"./google/skills/supermetrics-audits-and-monitors/SKILL.md"
 	],
 	"mcpServers": "./.mcp.json"
 }

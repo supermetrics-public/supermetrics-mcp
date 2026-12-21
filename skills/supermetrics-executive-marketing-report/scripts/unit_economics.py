@@ -107,7 +107,8 @@ def main():
 
         ltvs = {}
         for h in horizons:
-            cumulative = sum(c["revenue_by_offset"][o] for o in range(h + 1))
+            # .get(): indexing the defaultdict would add zero-revenue months the data never had
+            cumulative = sum(c["revenue_by_offset"].get(o, 0.0) for o in range(h + 1))
             ltvs[h] = cumulative / customers if customers > 0 else 0
             blended_rev_by_horizon[h] += cumulative
 

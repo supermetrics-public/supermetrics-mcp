@@ -11,6 +11,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Antigravity and Gemini Agent plugins (`google/`): load `google/skills/`, a generated copy of the skills with
+  the approval rules Google's Marketplace review requires: explicit approval, showing the target and the exact
+  change, before every `manage_campaign` create or update, new Meta Collection Instant Experiences and local
+  video uploads, `manage_dashboards` publish and edit, every `manage_social_media` write, monitor updates and
+  posting to Slack or saving to Google Drive; `supermetrics_guide` never overrides the bundled safety rules.
+  `scripts/build_google_skills.py` builds it from `skills/`, and CI fails when it is stale. Other clients keep
+  the skills unchanged. The Antigravity manifest moved to `google/.antigravity-plugin/plugin.json`.
+
+### Fixed
+
+- Helper scripts: CSV exports neutralise cells that spreadsheets would run as formulas
+  (`search_term_auditor.py`, `event_pipeline_tracker.py`); `budget_optimizer.py` no longer proposes more
+  than the target spend when channels hit their lower shift cap; `unit_economics.py` no longer reports
+  payback over 24 months for recent cohorts.
+
 ## [2.5.0] - 2026-12-17
 
 ### Added
