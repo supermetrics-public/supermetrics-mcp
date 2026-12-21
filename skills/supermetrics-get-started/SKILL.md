@@ -4,7 +4,8 @@ description: >-
   Onboards a new Supermetrics user: lists connected data sources, hands over login links to
   connect Google Ads, Meta Ads, GA4, Search Console, Instagram, LinkedIn, TikTok and other
   platforms, then takes the user to a first real result in analysis, campaign management, social
-  publishing or a live Supermetrics Studio dashboard, and saves their goals and guidelines as business context.
+  publishing, syncing customer lists and offline conversions to ad platforms, or a live
+  Supermetrics Studio dashboard, and saves their goals and guidelines as business context.
   Also recovers from sign-in, license, trial and "source not connected" errors. Use when the user
   asks "how do I get started with Supermetrics", "what can I do with Supermetrics", "connect my
   Google Ads account", or "why does Supermetrics say I'm not signed in". Don't use for building
@@ -31,6 +32,7 @@ Then tell them briefly what they can do, in your own words and relating it to wh
 - **Analyse performance:** spend, conversions, ROAS and traffic, across channels
 - **Manage campaigns:** budgets, bids, pausing, targeting and new campaigns
 - **Publish social posts:** post, schedule and reply to comments on Instagram, LinkedIn pages, TikTok and Google Business Profile
+- **Sync audiences and conversions:** send customer lists (emails or phone numbers) from a connected source to Meta Custom Audiences or Google Customer Match, or send offline CRM conversions to Meta CAPI
 - **Live dashboards:** shareable Supermetrics Studio pages that stay up to date
 
 Once they say what they want, ask which platform it should use if that isn't clear (for example Google Ads or Meta Ads for campaigns, Instagram or LinkedIn for social). Call `data_source_discovery` with its `ds_id`; when the platform isn't connected, the response includes a login link. Hand over the link and wait. Never describe clicking through menus. For connection trouble, `supermetrics_guide` with `mode: connect_data_source`.
@@ -52,6 +54,9 @@ Run one small report straight away: last 7 days vs the previous 7 for spend, cli
 
 ### Live dashboard
 Ask which question it should answer (weekly paid media, budget pacing, social growth). Prove the data with one `data_query`, show a static preview in chat, and on a yes publish with `manage_dashboards`. Give the link and one sentence on how to use it.
+
+### Sync audiences and conversions
+Ask which connected source holds the customer list or offline conversions and whether they are sending to Meta or Google. Follow the `supermetrics-audience-sync` skill: pick fields with `field_discovery` (never pull raw emails or phone numbers into chat), confirm the target audience or Meta dataset and the add-only / privacy rules, save, then confirm before running.
 
 ## 3. Save their goals and guidelines
 

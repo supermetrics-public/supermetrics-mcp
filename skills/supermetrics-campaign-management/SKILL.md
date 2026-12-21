@@ -110,3 +110,9 @@ exactly what was created or changed, including which entities are paused.
 Before committing spend, `campaign_and_resource_get` also offers `resource_type` values
 for planning: `forecast` (estimated performance at a given budget), `keyword_ideas` and
 `keyword_volumes`, `reach_estimate`, `targeting_search`, `audiences` and `recommendations`.
+
+If the user wants to target, exclude, or seed a lookalike from a customer list (past buyers,
+CRM leads, paying customers) that is not yet in the ad account or needs refreshing from a
+connected source such as HubSpot, Shopify, Google Sheets or BigQuery, use the
+`supermetrics-audience-sync` skill to sync the list into Meta or Google first, then come back
+to target it here.
