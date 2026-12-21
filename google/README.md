@@ -19,7 +19,7 @@ Shopify, HubSpot and 200+ other sources, from Antigravity.
 ## What's included
 
 - The hosted Supermetrics MCP server (`https://mcp.supermetrics.com/mcp`), signed in with OAuth.
-- 16 skills for analysis, reporting, campaign management, social publishing, dashboards and monitors.
+- 17 skills for analysis, reporting, campaign management, social publishing, audience sync, dashboards and monitors.
 
 ## Support
 
