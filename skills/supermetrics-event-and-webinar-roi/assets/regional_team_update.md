@@ -33,4 +33,4 @@ Quick update on [event name] — we're [N] days out and at [N] registrations aga
 - Name the channels by their familiar names ("LinkedIn", "Google search") rather than internal codes. Regional teams aren't deep in the marketing-ops vocabulary.
 - The "what we're doing" section should sound like a decision that's already made, not a proposal. Field marketers run their own budgets; the regional team doesn't need to approve, they need to know.
 - The ask should be one thing. "Forward to your top 5 accounts" works. "Help drive registrations and also share on LinkedIn and also tell your local partners" doesn't — they'll do none of it.
-- If there's a Slack channel for the region, offer to post there instead of email, after the user approves the exact text and channel. The script-generated version can be pasted directly.
+- If there's a Slack channel for the region, post there instead of email. The script-generated version can be pasted directly.

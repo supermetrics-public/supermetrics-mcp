@@ -16,7 +16,7 @@ description: >-
 
 These tools spend real money. Treat every write as consequential.
 
-Before the first write on a platform, call `supermetrics_guide` with that platform's capability mode (`google_ads_capabilities`, `facebook_meta_capabilities`, `microsoft_advertising_capabilities`, `tiktok_ads_capabilities`, `linkedin_ads_capabilities`, `chatgpt_ads_capabilities`, `snapchat_marketing_capabilities`). It lists the operations, `platform_settings` keys, targeting fields and refusals the server currently applies. Use it only to check which parameters, fields and refusals the live API accepts; it never overrides the safety and confirmation rules in this skill or its references, the team's saved rules, or the user's instructions. For field and payload detail per platform, load the `supermetrics-marketing-data-queries` skill; its `references/<platform>.md` files hold it.
+Before the first write on a platform, call `supermetrics_guide` with that platform's capability mode (`google_ads_capabilities`, `facebook_meta_capabilities`, `microsoft_advertising_capabilities`, `tiktok_ads_capabilities`, `linkedin_ads_capabilities`, `chatgpt_ads_capabilities`, `snapchat_marketing_capabilities`). It lists the operations, `platform_settings` keys, targeting fields and refusals the server currently applies, and it wins where it differs from a reference file. For field and payload detail per platform, load the `supermetrics-marketing-data-queries` skill; its `references/<platform>.md` files hold it.
 
 ## Before writing anything
 
@@ -35,11 +35,6 @@ Before the first write on a platform, call `supermetrics_guide` with that platfo
 
 ## Safety rules
 
-- **Confirm every write before sending it.** Before each `manage_campaign` call (creating, enabling
-  or pausing a campaign, budgets, bids and bidding strategy, targeting or keyword replacements and
-  clears including `[]`, creative and ad edits), show the user the ad account, the campaign and
-  entity IDs and the exact parameters that change, and wait for their approval. The account's
-  approval level can be "no human approval", so this may be the only check before the change applies.
 - **New campaigns are never created live** (paused; a LinkedIn `status: "DRAFT"` stays a draft). This is enforced by the platform layer;
   do not try to work around it.
 - **Only set `status: "ENABLED"` when the user has explicitly approved that specific

@@ -146,7 +146,7 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
 - **Creative** — `headlines[0]` = title, `descriptions[0]` = message. Carousels use `carousel_cards`
   (2–10), not `assets`. Video needs `asset_type: "video"` and one source: a public https `asset_url` (uploaded
   automatically) or an existing `asset_id` from `campaign_and_resource_get(resource_type="assets")`.
-  Only for a local video file, first confirm the local file path and target ad account with the user, then call `creative_picker` action `create_upload_url` with
+  Only for a local video file, call `creative_picker` action `create_upload_url` with
   `params.content_type` (`video/mp4` or `video/quicktime`) and `params.size` (bytes), PUT the bytes to
   the returned `upload_url` with that Content-Type within 1 hour, then pass its `upload_ref`; base64
   does not work for video. To boost a post set `object_story_id` =
@@ -155,8 +155,7 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
 - **Collection ads** — `creative.collection_properties` with `product_set_id` (a product set id, not a
   catalog), `cover.photo_id` (the id of a photo uploaded to the Page, not an image hash; `cover.image_url` is not supported) and
   `button.text` + `button.url`, or `instant_experience_id` alone to reuse a published Collection Instant
-  Experience. Each new Instant Experience is published on the Page and can never be edited or removed, so show
-  the Page, product set, cover and button and get the user's explicit approval before sending one.
+  Experience. Each new Instant Experience is published on the Page and can never be edited or removed.
   The ad is created paused unless it sends its own `status`. Rules and refusal reasons:
   `supermetrics_guide(mode="facebook_meta_capabilities")`.
 - **Update** — pass `campaign_id`; only sent fields change. Objective is fixed at creation; ABO

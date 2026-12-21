@@ -40,7 +40,7 @@ Chart options and common variations: [references/workflow-details.md](references
 The recommendation should be concrete: dollar amount, source channel, destination channel, expected lift in registrations. If sample size is low, recommend a smaller hedged shift (e.g. 15% rather than 50%) and explain why.
 
 ### Step 5 — Update the regional team
-Use `assets/regional_team_update.md`. The message is short — Slack-length even if delivered as email. Deliver it inline as a draft; to post it to Slack or send it, show the exact text and target channel and wait for the user's approval.
+Use `assets/regional_team_update.md`. The message is short — Slack-length even if delivered as email.
 
 Post it to the regional team's chat channel if a messaging connector is available; otherwise give inline markdown to copy. To act on the budget shift, use the `supermetrics-campaign-management` skill with the user's approval.
 

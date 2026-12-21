@@ -92,7 +92,7 @@ Pick fixes appropriate to the page type — a blog post needs different fixes th
 ### Step 5 — Build the web team doc
 Use `assets/web_team_doc.md` for structure. The doc needs to be a checklist the web team can act on: page URL, current state, proposed fix, estimated effort, expected impact.
 
-Default delivery: build it as a Word document file — the web team will print or share it. If the user prefers Drive and Google Drive is connected, offer to save it there after confirming the file and target folder with them. If they want a spreadsheet to track checkboxes, create a spreadsheet file instead.
+Default delivery: build it as a Word document file — the web team will print or share it. If the user prefers Drive, save it there if Google Drive is connected. If they want a spreadsheet to track checkboxes, create a spreadsheet file instead.
 
 ### Common variations
 - **CMS or HubSpot tracks conversions, not GA4** — same workflow shape; pull form views and submissions from HubSpot Marketing Forms (`HSMF`) or page data from HubSpot Content Analytics (`HSCA`) if connected, then join to the GA4 page list by URL.

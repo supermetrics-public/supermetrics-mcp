@@ -13,14 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Skills ask for explicit approval before every write, showing the target and the exact change:
-  every `manage_campaign` create or update (including pausing, bids, targeting and keyword replacements,
-  creative edits), new Meta Collection Instant Experiences and local video uploads, `manage_dashboards`
-  publish and edit, every `manage_social_media` write (replies, moderation, scheduled-post edits and
-  cancellations), monitor updates, and posting to Slack or saving to Google Drive.
-- `supermetrics-campaign-management` skill: `supermetrics_guide` capability modes are used only to check
-  live API parameters and refusals, and never override the skill's safety rules, team rules or user
-  instructions.
+- Antigravity and Gemini Agent plugins (`google/`): load `google/skills/`, a generated copy of the skills with
+  the approval rules Google's Marketplace review requires: explicit approval, showing the target and the exact
+  change, before every `manage_campaign` create or update, new Meta Collection Instant Experiences and local
+  video uploads, `manage_dashboards` publish and edit, every `manage_social_media` write, monitor updates and
+  posting to Slack or saving to Google Drive; `supermetrics_guide` never overrides the bundled safety rules.
+  `scripts/build_google_skills.py` builds it from `skills/`, and CI fails when it is stale. Other clients keep
+  the skills unchanged. The Antigravity manifest moved to `google/.antigravity-plugin/plugin.json`.
 
 ### Fixed
 

@@ -53,6 +53,5 @@ Monitors run on a schedule and notify by email or Slack.
 
 - `read_audits_and_monitors` with no arguments lists the user's monitors; `action: get` with `monitor_id` shows one, including its editable configuration.
 - To update, always `get` first. `config`, `schedule` and `account_ids` replace the stored value whole, so send the complete value from `get` with only the user's change applied, keeping notifications and any `stored:…` references unchanged. Never build a config from a list result.
-- **Confirm before updating.** Show the updated rule, accounts, schedule, status and alert recipients and get a yes before `manage_audits_and_monitors` `update`; re-enabling a monitor restarts its schedule and notifications.
 - To pause a monitor, update its `status` to `disabled`. `name`, `description`, `status` and `shared_with_team` can be changed on their own.
 - When changing accounts, pass the monitor's current `connection` (from `get`) unless the user wants to switch login.
