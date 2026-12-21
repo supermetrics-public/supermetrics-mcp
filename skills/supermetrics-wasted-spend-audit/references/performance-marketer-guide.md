@@ -78,7 +78,7 @@ The bundled scripts handle repeatable patterns. For one-off questions ("does ad 
 
 Read the relevant SKILL.md *before* writing any code or building any file.
 
-**Other connectors when they're available.** If the user has CRM connectors active (HubSpot, Salesforce), you can pull lead-quality data and join it with ad-platform CPA — answering "are we buying real leads or just clicks?" If they have Gmail, you can save email drafts directly. If they have Slack, you can post update messages to the right channel. These are opportunistic moves — only use them when they're already available in the session, never assume they exist.
+**Other connectors when they're available.** If the user has CRM connectors active (HubSpot, Salesforce), you can pull lead-quality data and join it with ad-platform CPA — answering "are we buying real leads or just clicks?" If they have Gmail, you can save email drafts directly. If they have Slack, you can post update messages to the right channel. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval. These are opportunistic moves — only use them when they're already available in the session, never assume they exist.
 
 **Web search.** Useful for industry benchmarks, recent platform policy changes (e.g. "new Meta attribution defaults"), or competitive context. Don't over-use it — most performance marketing answers come from the user's own data.
 

@@ -46,7 +46,7 @@ Get `account_id` from `accounts_discovery` with the same `ds_id` — on TikTok i
 
 ## Safety rules
 
-- **Never publish or schedule without explicit approval** of the final content and time.
+- **Every write waits for explicit approval.** Before any `manage_social_media` write (publish, schedule, `update_post` for caption, time or comments on/off, `cancel_scheduled`, `comment` replies, `moderate_comment` hide, unhide or delete), show the account, the target post, comment or review, and the exact public text or action, and wait for the user's approval. `validate_only: true` dry-runs don't need it.
 - **Published posts can't be edited or deleted here.** The user does that in the platform. Only posts scheduled through Supermetrics can be changed or cancelled.
 - **Deleting a comment is irreversible.** Confirm before `moderate_comment` with `delete: true`; on Instagram prefer `hidden: true` when the user is unsure.
 - **Don't retry blindly.** Repeating the same publish or comment within 15 minutes returns the first result instead of posting twice; retry only failures the result marks as safe to retry.
@@ -69,9 +69,9 @@ Use `action: publish` with `content_type`, `caption` and one media source:
 ## Comments and reviews
 
 - `list_comments` with `media_id`. Find recent post IDs with `data_query` (ds_id `IGI`), the share or post IDs for `LIP`, or the `video_id` for `TIKBA`.
-- Reply with `action: comment` and `comment_id`; hide, unhide or delete with `moderate_comment`; turn comments on or off with `update_post` and `media_id`. Dry-run each with `validate_only: true` first.
+- Reply with `action: comment` and `comment_id`; hide, unhide or delete with `moderate_comment`; turn comments on or off with `update_post` and `media_id`. Dry-run each with `validate_only: true` first, then show the result and get approval before the real call.
 - LinkedIn can't hide comments, threads replies one level deep and shows commenters as LinkedIn IDs, not names.
-- Google Business Profile: `list_comments` without `media_id` lists the location's reviews with their rating. A reply replaces the previous one; deleting removes only your reply, not the review.
+- Google Business Profile: `list_comments` without `media_id` lists the location's reviews with their rating. A reply replaces the previous public one, so show both before replying; deleting removes only your reply, not the review.
 - TikTok comment IDs are `<post id>_<comment id>`, as `list_comments` returns them. Only the account's own comments can be deleted; hide anyone else's. Comments can't be turned on or off after publishing.
 
 ## After publishing

@@ -129,6 +129,9 @@ jobs:
             exit 1
           fi
 
+      - name: Test the skill helper scripts
+        run: python3 -m unittest discover -s tests -v
+
   endpoint:
     name: Endpoint reachable
     runs-on: ubuntu-latest

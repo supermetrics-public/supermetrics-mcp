@@ -71,7 +71,7 @@ For one-off questions outside the seven bundled workflows (e.g. "do leads coming
 
 If one of these skills is available, read its SKILL.md *before* building the file.
 
-**CRM data through Supermetrics.** Supermetrics also connects HubSpot (`HS`, `HSCON`), Salesforce (`SF`), Pipedrive, Zoho CRM and other CRMs. If one is connected, you can pull MQL conversion rate and deal-size data by source — this is the single most valuable join in demand gen, because it answers "are we buying real leads or just clicks?" with actual pipeline data, not just form-fill counts. **Other connectors:** if Gmail is connected, sales-leadership emails can become drafts. If Slack is connected, short updates can be posted to the right channel.
+**CRM data through Supermetrics.** Supermetrics also connects HubSpot (`HS`, `HSCON`), Salesforce (`SF`), Pipedrive, Zoho CRM and other CRMs. If one is connected, you can pull MQL conversion rate and deal-size data by source — this is the single most valuable join in demand gen, because it answers "are we buying real leads or just clicks?" with actual pipeline data, not just form-fill counts. **Other connectors:** if Gmail is connected, sales-leadership emails can become drafts. If Slack is connected, short updates can be posted to the right channel. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval.
 
 **Web search.** Useful for industry CPL benchmarks, recent platform changes (e.g. iOS 14.5+ effects on Facebook attribution that might explain a measurement drop), or fresh research on B2B lead-quality patterns.
 

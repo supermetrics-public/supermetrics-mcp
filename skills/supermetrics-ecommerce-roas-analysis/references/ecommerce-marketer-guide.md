@@ -76,7 +76,7 @@ For one-off questions outside the bundled workflows ("what's the AOV distributio
 
 Read the relevant SKILL.md before building.
 
-**Other connectors when they're available.** If the user has Slack connected, anomaly alerts can be posted directly to the media buying team's channel — often the fastest way to get attention during a promo. If Gmail is connected, urgent emails can become drafts. If Google Calendar is connected, you can confirm the promo's start/end dates rather than asking.
+**Other connectors when they're available.** If the user has Slack connected, anomaly alerts can be posted directly to the media buying team's channel — often the fastest way to get attention during a promo. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval. If Gmail is connected, urgent emails can become drafts. If Google Calendar is connected, you can confirm the promo's start/end dates rather than asking.
 
 **Web search.** Useful for recent platform changes affecting attribution (e.g. iOS 14.5+ effects on Facebook), industry promo benchmarks (typical BFCM ROAS lift), or fresh research on cart abandonment / returns trends that explain anomalies.
 

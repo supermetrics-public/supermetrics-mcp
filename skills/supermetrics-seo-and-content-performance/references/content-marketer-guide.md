@@ -73,7 +73,7 @@ For one-off questions ("which referral sources have the lowest bounce rate on ou
 
 If one of these skills is available, read its SKILL.md before building.
 
-**Other connectors when they're available.** If the user has Google Drive connected, the fix doc can land directly in Drive. If Slack is connected, a short version of the priority list can be posted to the relevant channel. If a CRM such as HubSpot is connected in Supermetrics, pages can be cross-referenced with downstream MQL data to identify which low-CVR pages are actually low-quality-lead generators.
+**Other connectors when they're available.** If the user has Google Drive connected, the fix doc can land directly in Drive. If Slack is connected, a short version of the priority list can be posted to the relevant channel. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval. If a CRM such as HubSpot is connected in Supermetrics, pages can be cross-referenced with downstream MQL data to identify which low-CVR pages are actually low-quality-lead generators.
 
 **Web search.** Useful for current bounce-rate and conversion-rate benchmarks by content type, recent SEO/UX research, or industry-specific norms.
 

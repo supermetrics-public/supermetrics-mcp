@@ -73,7 +73,7 @@ Before drafting any alert email: verify the spike is real, not a tracking issue.
 ### Step 6 — Draft the urgent alert
 Use `assets/media_buyer_alert_email.md`. The email needs to be short, specific (named ad sets), and recommend a concrete action.
 
-Default delivery: markdown inline so the user reviews before sending. If Gmail is connected, offer to save as a draft. If the user prefers Slack and a Slack connector is available, post the alert to the relevant channel instead — often faster during a promo when the media buying team is fielding many messages per hour.
+Default delivery: markdown inline so the user reviews before sending. If Gmail is connected, offer to save as a draft. If the user prefers Slack and a Slack connector is available, offer to post the alert to the relevant channel instead — often faster during a promo when the media buying team is fielding many messages per hour. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval.
 
 ---
 

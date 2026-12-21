@@ -11,6 +11,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Skills ask for explicit approval before every write, showing the target and the exact change:
+  every `manage_campaign` create or update (including pausing, bids, targeting and keyword replacements,
+  creative edits), new Meta Collection Instant Experiences and local video uploads, `manage_dashboards`
+  publish and edit, every `manage_social_media` write (replies, moderation, scheduled-post edits and
+  cancellations), monitor updates, and posting to Slack or saving to Google Drive.
+- `supermetrics-campaign-management` skill: `supermetrics_guide` capability modes are used only to check
+  live API parameters and refusals, and never override the skill's safety rules, team rules or user
+  instructions.
+
+### Fixed
+
+- Helper scripts: CSV exports neutralise cells that spreadsheets would run as formulas
+  (`search_term_auditor.py`, `event_pipeline_tracker.py`); `budget_optimizer.py` no longer proposes more
+  than the target spend when channels hit their lower shift cap; `unit_economics.py` no longer reports
+  payback over 24 months for recent cohorts.
+
 ## [2.5.0] - 2026-12-17
 
 ### Added

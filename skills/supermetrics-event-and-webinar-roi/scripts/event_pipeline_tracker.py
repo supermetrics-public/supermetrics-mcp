@@ -45,6 +45,26 @@ def to_float(v):
         return 0.0
 
 
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def neutralize_formula(value):
+    """Prefix a ' to a text cell a spreadsheet would run as a formula; numbers pass through."""
+    if not isinstance(value, str) or not value.startswith(FORMULA_PREFIXES):
+        return value
+    if value == value.strip():
+        try:
+            float(value)  # a plain signed number such as "-12.5" is not a formula
+            return value
+        except ValueError:
+            pass
+    return "'" + value
+
+
+def safe_row(row):
+    return {k: neutralize_formula(v) for k, v in row.items()}
+
+
 def parse_date(s):
     if not s:
         return None
@@ -138,7 +158,7 @@ def main():
     out_stream.write(f"\n--- Per attendee ---\n")
     writer = csv.DictWriter(out_stream, fieldnames=["email", "company", "matched_in_crm", "opps_post_event", "opp_value"])
     writer.writeheader()
-    writer.writerows(per_attendee)
+    writer.writerows(safe_row(r) for r in per_attendee)
 
     if close_after:
         out_stream.close()

@@ -76,7 +76,7 @@ For one-off questions the bundled scripts weren't designed for ("what's the spen
 
 Read the relevant SKILL.md *before* building any file. The slide-deck workflow especially depends on this — slides have visual rules that don't apply to docs.
 
-**Other connectors when they're available.** If the user has Google Drive connected, the executive deck or memo can land directly in Drive in a chosen folder. If Gmail is connected, the CMO email can become a draft. If Slack is connected, a short version of the headline can be posted to a leadership channel. These are opportunistic — only use them when they're already available.
+**Other connectors when they're available.** If the user has Google Drive connected, the executive deck or memo can land directly in Drive in a chosen folder. If Gmail is connected, the CMO email can become a draft. If Slack is connected, a short version of the headline can be posted to a leadership channel. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval. These are opportunistic — only use them when they're already available.
 
 **Web search.** Useful for industry benchmarks (CPA / ROAS norms for the user's category), recent platform changes that might explain anomalies, or context for board-level narratives.
 

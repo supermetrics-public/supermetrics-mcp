@@ -43,7 +43,7 @@ Run each query once with `data_query` and `get_async_query_results`, using exact
 Build the dashboard with the numbers from step 2 written in and show it in the chat. Keep it close to what will be published, so the user is approving the real layout.
 
 ### 4. Confirm, then publish
-Ask whether to publish it as a live Studio dashboard, unless the user already asked for a link. Then rebuild the data layer for Studio as the tool instructions describe and upload. Never upload the static preview.
+Show what will be published and wait for the user's approval: the dashboard title, `allowed_accounts`, `allowed_tools` (naming any campaign-write action such as `manage_campaign` and what it can change, since it runs under the owner's connections) and who it will be shared with. Then rebuild the data layer for Studio as the tool instructions describe and upload. Never upload the static preview.
 
 ### 5. Hand it over
 Check the upload response and act on anything the tool instructions say to fix before sharing. Then give the user the link and one sentence on how to use it ("updates on every view; change the date range at the top").
@@ -51,7 +51,7 @@ Check the upload response and act on anything the tool instructions say to fix b
 ## Workflow: change an existing dashboard
 
 1. Find it with `get_dashboards` (filter by a word from the title) unless you have its ID.
-2. `get` the current code, then `edit` with the smallest patch that does the job, as the tool instructions describe. Add a short `change_summary`.
+2. `get` the current code. Show the user the dashboard, the exact planned edits and any change to `allowed_accounts` or `allowed_tools` (including campaign-write actions), and wait for their approval. Then `edit` with the smallest patch that does the job, as the tool instructions describe. Add a short `change_summary`.
 3. Use `changelog` when the user asks what changed or when.
 
 ## Campaign management in dashboards

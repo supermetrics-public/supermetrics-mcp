@@ -56,6 +56,26 @@ def to_float(v):
         return 0.0
 
 
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def neutralize_formula(value):
+    """Prefix a ' to a text cell a spreadsheet would run as a formula; numbers pass through."""
+    if not isinstance(value, str) or not value.startswith(FORMULA_PREFIXES):
+        return value
+    if value == value.strip():
+        try:
+            float(value)  # a plain signed number such as "-12.5" is not a formula
+            return value
+        except ValueError:
+            pass
+    return "'" + value
+
+
+def safe_row(row):
+    return {k: neutralize_formula(v) for k, v in row.items()}
+
+
 def detect_pattern(term, patterns):
     """Return the matching pattern, or empty string."""
     term_lower = term.lower()
@@ -156,12 +176,12 @@ def main():
     if args.output == "-":
         writer = csv.DictWriter(sys.stdout, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(flagged)
+        writer.writerows(safe_row(r) for r in flagged)
     else:
         with open(args.output, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()
-            writer.writerows(flagged)
+            writer.writerows(safe_row(r) for r in flagged)
         total_waste = sum(r["cost"] for r in flagged)
         print(f"Wrote {len(flagged)} negative keyword recommendations to {args.output}.", file=sys.stderr)
         print(f"Total wasted spend across flagged terms: ${total_waste:,.2f}", file=sys.stderr)
