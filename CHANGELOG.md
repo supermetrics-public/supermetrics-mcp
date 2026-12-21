@@ -11,6 +11,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-21
+
 ### Changed
 
 - Antigravity and Gemini Agent plugins (`google/`): load `google/skills/`, a generated copy of the skills with
@@ -242,6 +244,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Issue templates routing account and billing questions to Supermetrics support and product ideas to
   the public wishlist.
 
+[2.6.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.6.0
 [2.5.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.5.0
 [2.4.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.4.0
 [2.3.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.3.0
