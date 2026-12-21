@@ -3,14 +3,14 @@ name: supermetrics-audience-sync
 description: >-
   Syncs first-party customer lists (emails, phone numbers) from connected CRM, ecommerce,
   spreadsheet or warehouse sources (HubSpot, Shopify, Google Sheets, BigQuery) into Meta Custom
-  Audiences and Google Customer Match lists (Search, YouTube, Display, Gmail, Performance Max), and
-  sends offline/CRM conversion events (leads, deals, purchases) to Meta Conversions API datasets.
-  Use when the user asks to "sync my HubSpot contacts to Meta", "upload our buyers list to Google
-  Customer Match", "build a suppression list of existing customers from Shopify", "send past
-  purchasers for a 1% lookalike", "exclude paying customers from cold ads using our CRM", or "send
-  offline CRM conversions to Meta CAPI". Don't use for interest or lookalike campaign targeting,
-  reach estimates, Advantage+ Audience settings, or editing ads that use audiences already on the
-  ad account (use supermetrics-campaign-management).
+  Audiences and Google Customer Match lists (Search, YouTube, Display, Gmail, Demand Gen, App,
+  Hotel, and Performance Max audience signals), and sends offline/CRM conversion events (leads,
+  deals, purchases) to Meta Conversions API datasets. Use when the user asks to "sync my HubSpot
+  contacts to Meta", "upload our buyers list to Google Customer Match", "build a suppression list
+  of existing customers from Shopify", "send past purchasers for a 1% lookalike", "exclude paying
+  customers from cold ads using our CRM", or "send offline CRM conversions to Meta CAPI". Don't use
+  for interest targeting, reach estimates, Advantage+ Audience settings, or targeting an existing
+  lookalike or custom audience already on the ad account (use supermetrics-campaign-management).
 ---
 
 # Audience sync and conversion sync
@@ -42,8 +42,9 @@ lists) when building campaigns.
 ## Audience sync workflow
 
 Syncs contacts from any connected source with email or phone columns into Meta (`FA`) or Google
-(`AW`). Through the Google Data Manager API, synced Google Customer Match lists reach Google
-surfaces broadly (Search, YouTube, Display, Gmail, Discovery, Performance Max), not only Search.
+(`AW`). Through the Google Data Manager API, synced Google Customer Match lists are eligible across
+Google surfaces (Search, YouTube, Display, Gmail, Demand Gen, App installs/engagement, Hotel, and
+Performance Max as an audience signal), not only Search.
 
 1. **Discover the source.** Call `data_source_discovery`, `accounts_discovery`, and
    `field_discovery` for exact field IDs (never guess). Check `is_date_range_required`; BigQuery
@@ -58,7 +59,8 @@ surfaces broadly (Search, YouTube, Display, Gmail, Discovery, Performance Max), 
    (one line, max 255 bytes). Never retry a failed create without listing first.
 4. **Collect Google consent.** Before any Google (`AW`) upload, show the Google Customer Match
    policy notice with its policy link and ask the EEA, UK and Switzerland yes/no consent question
-   per the active tool parameters. Never infer consent; pass the user's answer verbatim.
+   per the active tool parameters. Never infer consent; set `ad_user_data` and `ad_personalization`
+   to `GRANTED` or `DENIED` from the user's answer.
 5. **Confirm and save.** Summarise source, filters, date range, mapped identifier fields and target
    audience(s), and state that the sync is **add-only** (it never removes existing members; remove
    members in Meta Ads Manager or Google Ads). Save with `manage_activation_query` (`FA`:
@@ -67,9 +69,10 @@ surfaces broadly (Search, YouTube, Display, Gmail, Discovery, Performance Max), 
    `activation_query_status` until terminal. Never re-run while `RUNNING` or after an unknown
    outcome without checking status first.
 7. **Report and hand off.** Share per-destination status and any failure reasons. Note that Google
-   Customer Match lists typically take **24 to 48 hours** to populate. If a sync setup needs
-   changes after it has run or failed, create a new sync. Hand off to
-   `supermetrics-campaign-management` to target, exclude, or seed a lookalike from the synced list.
+   Customer Match lists can take **up to 48 hours** to populate. If a sync setup needs changes
+   after it has run or failed, create a new sync. Hand off to `supermetrics-campaign-management` to
+   target or exclude the synced list (lookalikes are created from the synced seed list in Meta Ads
+   Manager, then targeted via `supermetrics-campaign-management`).
 
 ## Conversion sync (Meta Conversions API)
 
