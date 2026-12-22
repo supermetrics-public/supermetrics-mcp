@@ -71,7 +71,7 @@ For one-off questions outside the bundled workflows ("did email-driven signups o
 
 If one of these skills is available, read its SKILL.md before building.
 
-**Other connectors when they're available.** If the user has Slack connected, regional team updates can be posted to the right channel — this is often the natural delivery for field marketing communication. If Gmail is connected, sales-team updates can become drafts. If Google Calendar is connected, you can look up the event date directly rather than asking.
+**Other connectors when they're available.** If the user has Slack connected, regional team updates can be posted to the right channel — this is often the natural delivery for field marketing communication. Before posting or saving anything, show the exact message or file and the target channel or folder, and wait for the user's approval. If Gmail is connected, sales-team updates can become drafts. If Google Calendar is connected, you can look up the event date directly rather than asking.
 
 **Web search.** Useful for industry event-marketing benchmarks (CPR norms by event type), competitive intelligence on what other companies are doing in the same region, or recent platform changes affecting geo-targeting accuracy.
 

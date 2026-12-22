@@ -96,17 +96,6 @@ EDITS = [
      " fielding many messages per hour.",
      "offer to post the alert to the relevant channel instead — often faster during a promo when the media buying"
      " team is fielding many messages per hour." + SHARE),
-    ("supermetrics-event-and-webinar-roi/SKILL.md",
-     "The message is short — Slack-length even if delivered as email.",
-     "The message is short — Slack-length even if delivered as email. Deliver it inline as a draft; to post it to"
-     " Slack or send it, show the exact text and target channel and wait for the user's approval."),
-    ("supermetrics-event-and-webinar-roi/assets/regional_team_update.md",
-     "- If there's a Slack channel for the region, post there instead of email.",
-     "- If there's a Slack channel for the region, offer to post there instead of email, after the user approves"
-     " the exact text and channel."),
-    ("supermetrics-event-and-webinar-roi/SKILL.md",
-     "Post it to the regional team's chat channel if a messaging connector is available;",
-     "After the user approves, post it to the regional team's chat channel if a messaging connector is available;"),
     ("supermetrics-get-started/SKILL.md",
      "carry on: `manage_campaign` sends the change for approval, and the approval can turn write access on.",
      "carry on once the user has confirmed the change: `manage_campaign` then sends it for approval, and that"
@@ -127,9 +116,6 @@ EDITS = [
      "format it for Slack tone (shorter, no formal greeting) and offer to post.",
      "format it for Slack tone (shorter, no formal greeting) and offer to post; show the exact message and channel"
      " and wait for approval before posting."),
-    ("supermetrics-event-and-webinar-roi/references/field-marketer-guide.md",
-     "this is often the natural delivery for field marketing communication.",
-     "this is often the natural delivery for field marketing communication." + SHARE),
     ("supermetrics-ecommerce-roas-analysis/references/ecommerce-marketer-guide.md",
      "often the fastest way to get attention during a promo.",
      "often the fastest way to get attention during a promo." + SHARE),

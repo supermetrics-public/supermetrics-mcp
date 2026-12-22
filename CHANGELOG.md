@@ -21,8 +21,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `supermetrics-campaign-management` skill: links to `supermetrics-audience-sync` when a user wants to target, exclude, or seed a lookalike from a customer list that needs syncing or refreshing from a connected source.
 - `supermetrics-get-started` skill: lists audience and conversion sync alongside the existing capabilities.
-- Antigravity and Gemini Agent plugins (`google/`): the event and webinar skill posts a regional update only after
-  approval, getting started confirms a campaign change before sending it for approval, and saving team
+- `supermetrics-event-and-webinar-roi` skill: the regional team update is delivered as a draft and posted to
+  Slack only after the user approves the exact text and channel.
+- Antigravity and Gemini Agent plugins (`google/`): getting started confirms a campaign change before sending it for approval, and saving team
   guidelines with `manage_business_context` shows the exact text first. `google/` now carries its own `LICENSE`.
 
 ### Fixed
