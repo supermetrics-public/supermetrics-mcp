@@ -2,7 +2,7 @@
 	"$schema": "https://antigravity.google/schemas/v1/plugin.json",
 	"name": "supermetrics",
 	"displayName": "Supermetrics Ads & Marketing Analytics",
-	"version": "2.6.0",
+	"version": "2.7.0",
 	"description": "Analyze and manage your marketing with live data from Google Ads, Meta Ads, GA4, LinkedIn Ads, TikTok Ads, Shopify, HubSpot and 200+ other sources.",
 	"logo": "assets/logo.svg",
 	"suggestedPrompts": [
@@ -12,7 +12,6 @@
 	],
 	"author": {
 		"name": "Supermetrics",
-		"email": "support@supermetrics.com",
 		"url": "https://supermetrics.com"
 	},
 	"homepage": "https://docs.supermetrics.com/docs/supermetrics-mcp-server",

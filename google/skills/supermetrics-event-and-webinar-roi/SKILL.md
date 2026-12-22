@@ -42,7 +42,7 @@ The recommendation should be concrete: dollar amount, source channel, destinatio
 ### Step 5 — Update the regional team
 Use `assets/regional_team_update.md`. The message is short — Slack-length even if delivered as email. Deliver it inline as a draft; to post it to Slack or send it, show the exact text and target channel and wait for the user's approval.
 
-Post it to the regional team's chat channel if a messaging connector is available; otherwise give inline markdown to copy. To act on the budget shift, use the `supermetrics-campaign-management` skill with the user's approval.
+After the user approves, post it to the regional team's chat channel if a messaging connector is available; otherwise give inline markdown to copy. To act on the budget shift, use the `supermetrics-campaign-management` skill with the user's approval.
 
 ---
 

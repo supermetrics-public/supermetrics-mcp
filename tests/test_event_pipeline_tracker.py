@@ -43,6 +43,12 @@ class EventPipelineTrackerExportTest(unittest.TestCase):
         self.assertEqual(self.module.neutralize_formula(-12.5), -12.5)
         self.assertEqual(self.module.neutralize_formula("-12.5"), "-12.5")
 
+    def test_formulas_behind_whitespace_and_non_plain_numbers_are_prefixed(self):
+        for value in (" =IMPORTXML(A1)", "\n=HYPERLINK(A1)", "  @SUM(A1)", "\n12", "+inf", "-nan", "+1_000", "-Infinity"):
+            self.assertEqual(self.module.neutralize_formula(value), "'" + value, repr(value))
+        for value in ("+12", "-0.5", "1e3", "-1.2E-3", " plain text", "a=b"):
+            self.assertEqual(self.module.neutralize_formula(value), value, repr(value))
+
 
 if __name__ == "__main__":
     unittest.main()

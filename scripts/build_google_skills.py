@@ -104,6 +104,21 @@ EDITS = [
      "- If there's a Slack channel for the region, post there instead of email.",
      "- If there's a Slack channel for the region, offer to post there instead of email, after the user approves"
      " the exact text and channel."),
+    ("supermetrics-event-and-webinar-roi/SKILL.md",
+     "Post it to the regional team's chat channel if a messaging connector is available;",
+     "After the user approves, post it to the regional team's chat channel if a messaging connector is available;"),
+    ("supermetrics-get-started/SKILL.md",
+     "carry on: `manage_campaign` sends the change for approval, and the approval can turn write access on.",
+     "carry on once the user has confirmed the change: `manage_campaign` then sends it for approval, and that"
+     " approval can turn write access on."),
+    ("supermetrics-get-started/SKILL.md",
+     "Save them with `manage_business_context`",
+     "Show the exact text and tags to be saved and, once the user agrees, save them with"
+     " `manage_business_context`"),
+    ("supermetrics-marketing-data-queries/SKILL.md",
+     "offer to save it with `manage_business_context`",
+     "offer to save it, showing the exact text and scope and waiting for the user's approval, with"
+     " `manage_business_context`"),
     ("supermetrics-funnel-and-tracking-audit/SKILL.md",
      "If the user prefers Drive, save it there if Google Drive is connected.",
      "If the user prefers Drive and Google Drive is connected, offer to save it there after confirming the file"
@@ -133,7 +148,7 @@ EDITS = [
 ]
 
 # Files copied into google/ as they are, so the Antigravity plugin root is self-contained.
-COPIES = {"assets/logo.svg": "assets/logo.svg"}
+COPIES = {"assets/logo.svg": "assets/logo.svg", "LICENSE": "LICENSE"}
 
 
 def build(out: pathlib.Path) -> list[str]:

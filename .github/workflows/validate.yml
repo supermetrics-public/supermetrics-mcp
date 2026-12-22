@@ -44,6 +44,7 @@ jobs:
             google/.antigravity-plugin/plugin.json \
             google/mcp_config.json \
             google/README.md \
+            google/LICENSE \
             google/assets/logo.svg \
             assets/logo.svg \
             .gemini-plugin/plugin.json \

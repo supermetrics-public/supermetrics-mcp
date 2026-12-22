@@ -24,6 +24,7 @@ Usage:
 import argparse
 import sys
 import csv
+import re
 from datetime import datetime
 
 
@@ -45,19 +46,26 @@ def to_float(v):
         return 0.0
 
 
-FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+FORMULA_PREFIXES = ("=", "+", "-", "@")
+# A plain decimal number: spreadsheets read it as a number, not a formula. Stricter than float(),
+# which also accepts "inf", "nan" and "1_000".
+PLAIN_NUMBER = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
 
 
 def neutralize_formula(value):
-    """Prefix a ' to a text cell a spreadsheet would run as a formula; numbers pass through."""
-    if not isinstance(value, str) or not value.startswith(FORMULA_PREFIXES):
+    """Prefix a ' to a text cell a spreadsheet would run as a formula; numbers pass through.
+
+    Leading whitespace is skipped, because Sheets and LibreOffice still run " =1+1" or "\n=1+1".
+    """
+    if not isinstance(value, str):
         return value
-    if value == value.strip():
-        try:
-            float(value)  # a plain signed number such as "-12.5" is not a formula
-            return value
-        except ValueError:
-            pass
+    stripped = value.lstrip()
+    if stripped != value and stripped[:1] in FORMULA_PREFIXES:
+        return "'" + value
+    if value[:1] in ("\t", "\r", "\n"):
+        return "'" + value
+    if not value.startswith(FORMULA_PREFIXES) or PLAIN_NUMBER.fullmatch(value):
+        return value
     return "'" + value
 
 
