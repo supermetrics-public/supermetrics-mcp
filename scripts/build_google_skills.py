@@ -96,14 +96,18 @@ EDITS = [
      " fielding many messages per hour.",
      "offer to post the alert to the relevant channel instead — often faster during a promo when the media buying"
      " team is fielding many messages per hour." + SHARE),
-    ("supermetrics-event-and-webinar-roi/SKILL.md",
-     "The message is short — Slack-length even if delivered as email.",
-     "The message is short — Slack-length even if delivered as email. Deliver it inline as a draft; to post it to"
-     " Slack or send it, show the exact text and target channel and wait for the user's approval."),
-    ("supermetrics-event-and-webinar-roi/assets/regional_team_update.md",
-     "- If there's a Slack channel for the region, post there instead of email.",
-     "- If there's a Slack channel for the region, offer to post there instead of email, after the user approves"
-     " the exact text and channel."),
+    ("supermetrics-get-started/SKILL.md",
+     "carry on: `manage_campaign` sends the change for approval, and the approval can turn write access on.",
+     "carry on once the user has confirmed the change: `manage_campaign` then sends it for approval, and that"
+     " approval can turn write access on."),
+    ("supermetrics-get-started/SKILL.md",
+     "Save them with `manage_business_context`",
+     "Show the exact text and tags to be saved and, once the user agrees, save them with"
+     " `manage_business_context`"),
+    ("supermetrics-marketing-data-queries/SKILL.md",
+     "offer to save it with `manage_business_context`",
+     "offer to save it, showing the exact text and scope and waiting for the user's approval, with"
+     " `manage_business_context`"),
     ("supermetrics-funnel-and-tracking-audit/SKILL.md",
      "If the user prefers Drive, save it there if Google Drive is connected.",
      "If the user prefers Drive and Google Drive is connected, offer to save it there after confirming the file"
@@ -112,9 +116,6 @@ EDITS = [
      "format it for Slack tone (shorter, no formal greeting) and offer to post.",
      "format it for Slack tone (shorter, no formal greeting) and offer to post; show the exact message and channel"
      " and wait for approval before posting."),
-    ("supermetrics-event-and-webinar-roi/references/field-marketer-guide.md",
-     "this is often the natural delivery for field marketing communication.",
-     "this is often the natural delivery for field marketing communication." + SHARE),
     ("supermetrics-ecommerce-roas-analysis/references/ecommerce-marketer-guide.md",
      "often the fastest way to get attention during a promo.",
      "often the fastest way to get attention during a promo." + SHARE),
@@ -133,7 +134,7 @@ EDITS = [
 ]
 
 # Files copied into google/ as they are, so the Antigravity plugin root is self-contained.
-COPIES = {"assets/logo.svg": "assets/logo.svg"}
+COPIES = {"assets/logo.svg": "assets/logo.svg", "LICENSE": "LICENSE"}
 
 
 def build(out: pathlib.Path) -> list[str]:

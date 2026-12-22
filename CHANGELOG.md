@@ -11,6 +11,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-22
+
 ### Added
 
 - `supermetrics-audience-sync` skill: covers syncing first-party customer lists to Meta Custom Audiences and Google Customer Match, and sending offline/CRM conversion events to Meta Conversions API datasets.
@@ -19,6 +21,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `supermetrics-campaign-management` skill: links to `supermetrics-audience-sync` when a user wants to target, exclude, or seed a lookalike from a customer list that needs syncing or refreshing from a connected source.
 - `supermetrics-get-started` skill: lists audience and conversion sync alongside the existing capabilities.
+- `supermetrics-event-and-webinar-roi` skill: the regional team update is delivered as a draft and posted to
+  Slack only after the user approves the exact text and channel.
+- Antigravity and Gemini Agent plugins (`google/`): getting started confirms a campaign change before sending it for approval, and saving team
+  guidelines with `manage_business_context` shows the exact text first. `google/` now carries its own `LICENSE`.
+
+### Fixed
+
+- `search_term_auditor.py`, `event_pipeline_tracker.py`: CSV exports also neutralise formulas behind leading
+  spaces or line breaks, and values such as `+inf`, `-nan` or `+1_000` that spreadsheets don't read as numbers.
 
 ## [2.6.0] - 2026-12-21
 
@@ -253,6 +264,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Issue templates routing account and billing questions to Supermetrics support and product ideas to
   the public wishlist.
 
+[2.7.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.7.0
 [2.6.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.6.0
 [2.5.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.5.0
 [2.4.0]: https://github.com/supermetrics-public/supermetrics-mcp/releases/tag/v2.4.0

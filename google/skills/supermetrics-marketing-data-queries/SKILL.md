@@ -67,7 +67,7 @@ there — which campaigns to exclude, which attribution window to use, how to se
 Applying them is the difference between a correct answer and a plausible one.
 
 If the user states a durable preference mid-conversation ("always exclude brand
-campaigns", "we report in EUR"), offer to save it with `manage_business_context` (`action: "save"`, `context_text`, `tags`, plus
+campaigns", "we report in EUR"), offer to save it, showing the exact text and scope and waiting for the user's approval, with `manage_business_context` (`action: "save"`, `context_text`, `tags`, plus
 `ds_id`/`account_id` to scope it to a source or account).
 
 ## Writing good queries
