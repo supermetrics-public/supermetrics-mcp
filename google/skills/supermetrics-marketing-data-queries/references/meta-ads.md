@@ -153,7 +153,9 @@ Read first with `campaign_and_resource_get(ds_id="FA", account_id=…)`. Never u
   `{page_id}_{post_id}` (IDs via `resource_type="posts"`); CTA and URL are inherited.
   `creative_picker` when there's no asset yet.
 - **Collection ads** — `creative.collection_properties` with `product_set_id` (a product set id, not a
-  catalog), `cover.photo_id` (the id of a photo uploaded to the Page, not an image hash; `cover.image_url` is not supported) and
+  catalog), `cover` (one of `photo_id`, the id of a photo already on the Page; `image_hash` or `image_url`;
+  `video_id` for a video-first ad; or `upload_ref` from `creative_picker`; an `image_hash` or `image_url`
+  cover is uploaded to the Page as an unpublished Page photo not shown on the Page) and
   `button.text` + `button.url`, or `instant_experience_id` alone to reuse a published Collection Instant
   Experience. Each new Instant Experience is published on the Page and can never be edited or removed, so show
   the Page, product set, cover and button and get the user's explicit approval before sending one.
