@@ -171,6 +171,21 @@ put this in Antigravity's `mcp_config.json`:
 }
 ```
 
+### Agent Foundation (a13n)
+
+Supermetrics is listed as a built-in remote MCP preset in [Agent Foundation (a13n)](https://a13n.dev/integrations/#supermetrics). Harness UI YAML configuration:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-supermetrics
+name: Supermetrics
+transport:
+  url: https://mcp.supermetrics.com/mcp
+  oauth:
+    registration: dcr
+```
+
 ### Other clients
 
 Supermetrics MCP works with any MCP-compatible client, including Windsurf, Cline, n8n, Microsoft Power Automate, Azure Logic Apps and Power Apps. Point the client at `https://mcp.supermetrics.com/mcp` over streamable HTTP.

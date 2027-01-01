@@ -11,6 +11,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `README.md`: Agent Foundation (a13n) MCP setup section.
+
 ### Changed
 
 - `supermetrics-campaign-management` skill: links to `supermetrics-audience-sync` for offline and CRM conversion syncs to Meta.
